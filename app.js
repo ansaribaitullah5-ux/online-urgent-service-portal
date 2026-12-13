@@ -13,12 +13,12 @@ function notify(message, error = false) {
   el.classList.remove('hidden');
 }
 function requireBackend() { if (!supabase) { notify('Backend configure nahi hai. Setup guide follow karein.', true); return false; } return true; }
-function tokenFor(id) { return `TKN-${id.replaceAll('-', '').slice(0, 12).toUpperCase()}`; }
+function tokenFor(id) { return `TKN-${id.replaceAll('-', '').toUpperCase()}`; }
 function idForToken(token) {
   const normalized = token.trim().toUpperCase();
-  if (!/^TKN-[A-F0-9]{12}$/.test(normalized)) return null;
-  const compact = normalized.slice(4).toLowerCase();
-  return `${compact.slice(0,8)}-${compact.slice(8,12)}-4${compact.slice(12,15)}-a${compact.slice(15,18)}-${compact.slice(18,30)}`;
+  if (!/^TKN-[A-F0-9]{32}$/.test(normalized)) return null;
+  const hex = normalized.slice(4).toLowerCase();
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20,32)}`;
 }
 
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
@@ -32,24 +32,30 @@ $('request-form').addEventListener('submit', async (event) => {
   const allowed = new Set(['image/jpeg','image/png','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document']);
   if (files.some(file => !allowed.has(file.type) || file.size > 2.5 * 1024 * 1024)) return notify('फाइल का प्रकार या आकार सीमा से बाहर है।', true);
   const button = $('submit'); button.disabled = true; button.textContent = 'जमा हो रहा है…';
-  const id = crypto.randomUUID();
+  const id = crypto.randomUUID(); let requestInserted = false;
   try {
     const { error: insertError } = await supabase.from('requests').insert({
       id, name: $('name').value.trim(), mobile: $('mobile').value.trim(), email: $('email').value.trim() || null,
       service: $('service').value, note: $('note').value.trim() || null, urgent: false
     });
     if (insertError) throw insertError;
+    requestInserted = true;
     for (const file of files) {
       const safeName = file.name.replace(/[^\w.-]/g, '_').slice(-100) || 'document';
       const path = `${id}/${crypto.randomUUID()}-${safeName}`;
       const { error } = await supabase.storage.from('customer-documents').upload(path, file, { upsert: false, contentType: file.type });
       if (error) throw error;
     }
-    $('submit-result').innerHTML = '';
-    const label = document.createElement('span'); label.textContent = `आवेदन जमा हो गया। आपका Token ID: ${tokenFor(id)} — इसे सुरक्षित रखें।`;
+    $('submit-result').replaceChildren();
+    const label = document.createElement('span'); label.textContent = `आवेदन और दस्तावेज़ जमा हो गए। आपका Token ID: ${tokenFor(id)} — इसे सुरक्षित रखें।`;
     $('submit-result').append(label); $('submit-result').classList.remove('hidden'); $('request-form').reset();
   } catch (error) {
-    console.error(error); notify(`आवेदन जमा नहीं हो पाया: ${error.message || 'कृपया पुनः प्रयास करें।'}`, true);
+    console.error(error);
+    if (requestInserted) {
+      $('submit-result').replaceChildren();
+      const label = document.createElement('span'); label.textContent = `आवेदन दर्ज हुआ, लेकिन एक या अधिक फाइलें अपलोड नहीं हुईं। Token ID: ${tokenFor(id)}. इस ID के साथ ऑपरेटर से संपर्क करें। विवरण: ${error.message || 'अपलोड त्रुटि'}`;
+      $('submit-result').append(label); $('submit-result').className = 'mt-4 rounded-lg bg-amber-50 p-4 text-amber-950'; $('submit-result').classList.remove('hidden');
+    } else notify(`आवेदन जमा नहीं हो पाया: ${error.message || 'कृपया पुनः प्रयास करें।'}`, true);
   } finally { button.disabled = false; button.textContent = 'आवेदन जमा करें'; }
 });
 
