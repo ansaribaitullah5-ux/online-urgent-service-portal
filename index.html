@@ -1,40 +1,2830 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="ऑनलाइन अर्जेंट सर्विस — दस्तावेज़ और फॉर्म सहायता">
-  <title>ऑनलाइन अर्जेंट सर्विस</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" defer></script>
-  <style>body{font-family:system-ui,-apple-system,'Noto Sans Devanagari',sans-serif}.hidden{display:none!important}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ऑनलाइन अर्जेंट सर्विस | Online Urgent Service - Cyber Cafe Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-800">
-<header class="bg-slate-900 text-white"><div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-  <div><h1 class="text-xl font-extrabold">⚡ ऑनलाइन अर्जेंट सर्विस</h1><p class="text-xs text-slate-300">Digital Document &amp; Form Desk</p></div>
-  <nav class="flex gap-2"><button class="rounded-lg bg-blue-600 px-3 py-2 text-sm" data-view="customer">ग्राहक</button><button class="rounded-lg bg-slate-700 px-3 py-2 text-sm" data-view="track">स्टेटस</button><button class="rounded-lg bg-slate-700 px-3 py-2 text-sm" data-view="admin">ऑपरेटर</button></nav>
-</div></header>
-<main class="mx-auto max-w-5xl space-y-6 px-4 py-6">
-  <div id="setup-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"><b>सेटअप बाकी है:</b> पोर्टल का सुरक्षित backend अभी configure नहीं हुआ है। इस अवस्था में form submissions स्वीकार नहीं होंगे।</div>
-  <div class="rounded-2xl bg-gradient-to-r from-blue-900 to-indigo-800 p-6 text-white"><h2 class="text-2xl font-bold">अपने दस्तावेज़ सुरक्षित रूप से जमा करें</h2><p class="mt-2 text-blue-100">आवेदन के बाद मिलने वाला Token ID संभालकर रखें। आपकी फाइलें private storage में रहेंगी; केवल अधिकृत ऑपरेटर उन्हें देख सकते हैं।</p></div>
-  <section id="view-customer" class="rounded-2xl border bg-white p-5 shadow-sm"><h2 class="mb-4 text-lg font-bold">नया आवेदन</h2>
-    <form id="request-form" class="grid gap-4 sm:grid-cols-2">
-      <label class="text-sm font-semibold">पूरा नाम *<input id="name" required maxlength="120" class="mt-1 w-full rounded-lg border p-2.5" autocomplete="name"></label>
-      <label class="text-sm font-semibold">मोबाइल नंबर *<input id="mobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" class="mt-1 w-full rounded-lg border p-2.5" autocomplete="tel"></label>
-      <label class="text-sm font-semibold">ईमेल (वैकल्पिक)<input id="email" type="email" maxlength="254" class="mt-1 w-full rounded-lg border p-2.5" autocomplete="email"></label>
-      <label class="text-sm font-semibold">सेवा चुनें *<select id="service" required class="mt-1 w-full rounded-lg border bg-white p-2.5"><option value="">सेवा चुनें</option><option>जाति / आय / निवास प्रमाण पत्र</option><option>नया राशन कार्ड / सुधार</option><option>पैन कार्ड / सुधार</option><option>आधार संबंधित सहायता</option><option>वोटर आईडी / पासपोर्ट</option><option>सरकारी नौकरी / छात्रवृत्ति फॉर्म</option><option>प्रिंटआउट / स्कैन / PDF</option><option>अन्य सेवा</option></select></label>
-      <label class="text-sm font-semibold sm:col-span-2">कार्य का विवरण<textarea id="note" maxlength="2000" rows="3" class="mt-1 w-full rounded-lg border p-2.5"></textarea></label>
-      <label class="text-sm font-semibold sm:col-span-2">दस्तावेज़ (अधिकतम 5 फाइलें, 2.5 MB प्रति फाइल; JPG/PNG/PDF/DOCX)<input id="files" type="file" multiple accept="image/jpeg,image/png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="mt-1 block w-full rounded-lg border p-2.5"></label>
-      <label class="flex items-start gap-2 text-xs text-slate-600 sm:col-span-2"><input id="consent" type="checkbox" required class="mt-0.5"><span>मैं सहमति देता/देती हूँ कि इस सेवा के लिए दिए गए विवरण और दस्तावेज़ ऑपरेटर द्वारा देखे व संसाधित किए जाएंगे। कृपया केवल आवश्यक दस्तावेज़ अपलोड करें।</span></label>
-      <button id="submit" class="rounded-lg bg-blue-700 px-4 py-3 font-bold text-white hover:bg-blue-800 sm:col-span-2">आवेदन जमा करें</button>
-    </form><div id="submit-result" class="mt-4 hidden rounded-lg bg-emerald-50 p-4 text-emerald-900"></div>
-  </section>
-  <section id="view-track" class="hidden rounded-2xl border bg-white p-5 shadow-sm"><h2 class="mb-4 text-lg font-bold">आवेदन स्टेटस जांचें</h2><form id="track-form" class="grid gap-3 sm:grid-cols-3"><input id="track-token" required placeholder="Token ID" class="rounded-lg border p-2.5"><input id="track-mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="आवेदन वाला मोबाइल नंबर" class="rounded-lg border p-2.5"><button class="rounded-lg bg-indigo-700 px-4 py-2 font-bold text-white">स्टेटस देखें</button></form><div id="track-result" class="mt-4 hidden rounded-lg p-4"></div></section>
-  <section id="view-admin" class="hidden space-y-4">
-    <div id="admin-login" class="mx-auto max-w-md rounded-2xl border bg-white p-5 shadow-sm"><h2 class="mb-3 text-lg font-bold">ऑपरेटर लॉगिन</h2><form id="login-form" class="space-y-3"><input id="admin-email" type="email" required placeholder="ऑपरेटर ईमेल" class="w-full rounded-lg border p-2.5"><input id="admin-password" type="password" required placeholder="पासवर्ड" class="w-full rounded-lg border p-2.5"><button class="w-full rounded-lg bg-slate-900 p-2.5 font-bold text-white">साइन इन</button></form><p class="mt-3 text-xs text-slate-500">ऑपरेटर अकाउंट Supabase Auth में बनाएं और database setup guide के अनुसार अनुमति दें।</p></div>
-    <div id="admin-panel" class="hidden rounded-2xl border bg-white p-5 shadow-sm"><div class="mb-4 flex flex-wrap items-center justify-between gap-2"><h2 class="text-lg font-bold">आवेदन डैशबोर्ड</h2><button id="logout" class="rounded-lg border px-3 py-2 text-sm">लॉग आउट</button></div><div id="admin-error" class="hidden mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800"></div><div id="requests" class="space-y-3"></div></div>
-  </section>
-  <div id="notice" role="status" aria-live="polite" class="hidden rounded-lg p-3 text-sm"></div>
-  <footer class="pb-6 text-center text-xs text-slate-500">© <span id="year"></span> ऑनलाइन अर्जेंट सर्विस · ग्राहकों के दस्तावेज़ निजी रखें</footer>
-</main>
-<script type="module" src="./app.js"></script>
-</body></html>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Enquiry Bar -->
+    <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                <span class="font-semibold text-amber-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-headset"></i>
+                    <span>पूछताछ / Enquiry:</span>
+                </span>
+                <a id="top-call-link" href="tel:+918873002881" class="hover:text-white flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-phone text-blue-400"></i>
+                    <span class="cafe-phone-text font-medium">+91 88730-02881</span>
+                </a>
+                <a id="top-wa-link" href="https://wa.me/918873002881" target="_blank" class="hover:text-green-300 flex items-center gap-1.5 transition">
+                    <i class="fa-brands fa-whatsapp text-green-400 text-sm"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a id="top-mail-link" href="mailto:onlineurgentservice@gmail.com" class="hover:text-amber-300 flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-envelope text-amber-400"></i>
+                    <span class="cafe-email-text font-medium">onlineurgentservice@gmail.com</span>
+                </a>
+            </div>
+            <div class="text-slate-400 hidden sm:block">
+                <i class="fa-regular fa-clock mr-1"></i> सोम-शनि: सुबह 9:00 से रात 8:30 तक
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header / Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo & Name -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-bolt text-xl text-amber-300"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                            ऑनलाइन अर्जेंट सर्विस
+                        </h1>
+                        <span class="hidden sm:inline-block text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                            Cyber Cafe
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium">Online Urgent Service • Digital Document &amp; Form Desk</p>
+                </div>
+            </div>
+
+            <!-- View Switcher Tabs -->
+            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto overflow-x-auto">
+                <button id="btn-nav-customer" onclick="switchView('customer')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-blue-700 shadow-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>ग्राहक (Upload)</span>
+                </button>
+                <button id="btn-nav-docs" onclick="switchView('docs')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>दस्तावेज़ सूची</span>
+                </button>
+                <button id="btn-nav-admin" onclick="switchView('admin')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>ऑपरेटर (Admin)</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- 1. CUSTOMER PORTAL VIEW                                   -->
+        <!-- ========================================================= -->
+        <section id="view-customer" class="space-y-8">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-amber-300 mb-3">
+                        <i class="fa-solid fa-shield-halved"></i> तेज़ और सुरक्षित दस्तावेज़ जमा केंद्र
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                        घर बैठे अपने दस्तावेज़ अपलोड करें, <span class="text-amber-300">अर्जेंट काम</span> करवाएं
+                    </h2>
+                    <p class="text-blue-100 text-sm sm:text-base mt-2 leading-relaxed">
+                        ऑनलाइन फॉर्म, प्रमाण पत्र, पैन/आधार, राशन कार्ड या प्रिंटआउट के लिए अपने फोटो, सिग्नेचर व दस्तावेज़ अपलोड करें और तुरंत <strong>Token ID</strong> प्राप्त करें।
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-3">
+                        <button onclick="scrollToSection('upload-form-card')" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-sm shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>दस्तावेज़ अपलोड करें</span>
+                        </button>
+                        <button onclick="switchView('docs')" class="px-4 py-2.5 bg-amber-300/20 hover:bg-amber-300/30 text-amber-200 border border-amber-300/40 font-semibold rounded-xl text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>किस फॉर्म में क्या डॉक्यूमेंट?</span>
+                        </button>
+                        <button onclick="scrollToSection('track-status-card')" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl text-sm backdrop-blur-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>स्टेटस चेक करें</span>
+                        </button>
+                    </div>
+                    <!-- Quick Enquiry Contact Row inside Hero -->
+                    <div class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-blue-100">
+                        <a id="hero-call-link" href="tel:+918873002881" class="hover:text-amber-300 flex items-center gap-1.5 font-semibold transition">
+                            <i class="fa-solid fa-phone-volume text-amber-300"></i>
+                            <span>पूछताछ कॉल: <strong class="cafe-phone-text text-white">+91 88730-02881</strong></span>
+                        </a>
+                        <a id="hero-wa-link" href="https://wa.me/918873002881" target="_blank" class="hover:text-green-300 flex items-center gap-1.5 font-semibold transition">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-sm"></i>
+                            <span>WhatsApp Enquiry</span>
+                        </a>
+                        <a id="hero-mail-link" href="mailto:onlineurgentservice@gmail.com" class="hover:text-amber-300 flex items-center gap-1.5 font-semibold transition">
+                            <i class="fa-solid fa-envelope text-amber-300"></i>
+                            <span>Email: <strong class="cafe-email-text text-white">onlineurgentservice@gmail.com</strong></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden lg:flex items-center justify-center absolute right-8 top-1/2 -translate-y-1/2 w-44 h-44 rounded-full bg-white/5 border border-white/10">
+                    <i class="fa-solid fa-file-invoice text-7xl text-white/20"></i>
+                </div>
+            </div>
+
+            <!-- Main Grid: Upload Form + Live Status Tracker -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+                <!-- Left Column: Document Upload Form (7 cols) -->
+                <div id="upload-form-card" class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-file-arrow-up"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base sm:text-lg">नया कार्य / दस्तावेज़ अपलोड फॉर्म</h3>
+                                <p class="text-xs text-slate-500">Fill details &amp; attach required documents</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">Fast Service</span>
+                    </div>
+
+                    <form id="customer-request-form" class="p-6 space-y-5" onsubmit="handleCustomerSubmit(event)">
+                        <!-- Name, Mobile & Email Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="sm:col-span-2">
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    ग्राहक का नाम (Full Name) <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <input type="text" id="cust-name" required placeholder="उदा. राहुल कुमार (Rahul Kumar)"
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    मोबाइल / WhatsApp नंबर <span class="text-red-500">*</span>
+                                </label>
+                                <div class="flex gap-2">
+                                    <div class="relative flex-1">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-green-600">
+                                            <i class="fa-brands fa-whatsapp text-base"></i>
+                                        </span>
+                                        <input type="tel" id="cust-mobile" required pattern="[0-9]{10}" maxlength="10" oninput="onMobileInputChange()" placeholder="10 अंकों का मोबाइल नंबर"
+                                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
+                                    </div>
+                                    <button type="button" id="btn-send-otp" onclick="sendMobileOtp()"
+                                        class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition shrink-0 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                        <span>OTP भेजें</span>
+                                    </button>
+                                </div>
+
+                                <!-- Verified Status Badge -->
+                                <div id="mobile-verified-badge" class="hidden mt-2 flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 text-xs text-emerald-800 font-bold">
+                                    <span class="flex items-center gap-1.5">
+                                        <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+                                        <span>मोबाइल नंबर सत्यापित है (Mobile Verified ✓)</span>
+                                    </span>
+                                    <button type="button" onclick="resetMobileVerification(true)" class="text-[11px] text-slate-600 hover:text-slate-900 underline font-semibold">
+                                        बदलें
+                                    </button>
+                                </div>
+
+                                <!-- OTP Input Box -->
+                                <div id="mobile-otp-box" class="hidden mt-2 p-3 rounded-xl bg-blue-50/90 border border-blue-200 space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-blue-900 font-semibold">
+                                        <span id="otp-sent-hint">4 अंकों का OTP दर्ज करें:</span>
+                                        <div class="flex items-center gap-1.5">
+                                            <span id="otp-demo-code-pill" class="font-mono font-extrabold bg-white px-2 py-0.5 rounded border border-blue-200 text-blue-700"></span>
+                                            <button type="button" onclick="autoFillDemoOtp()" class="px-2 py-0.5 rounded bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-[10px] transition">
+                                                Auto-Fill
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="cust-otp-input" maxlength="4" pattern="[0-9]{4}" placeholder="4-अंक OTP"
+                                            class="w-full px-3 py-1.5 rounded-lg border border-blue-300 bg-white text-center font-mono font-bold tracking-widest text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                                        <button type="button" onclick="verifyMobileOtp()"
+                                            class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shrink-0">
+                                            Verify करें
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between pt-1 border-t border-blue-200/70 text-[11px]">
+                                        <span class="text-slate-600">मोबाइल पर SMS नहीं आया?</span>
+                                        <a id="otp-whatsapp-link" href="#" target="_blank" class="inline-flex items-center gap-1 font-bold text-green-700 hover:text-green-800 hover:underline">
+                                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                                            <span>WhatsApp पर OTP पाएं</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    ईमेल आईडी (Email ID) <span class="text-xs font-normal text-slate-400">(वैकल्पिक / Optional)</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </span>
+                                    <input type="email" id="cust-email" placeholder="उदा. rahul@gmail.com"
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Type Selection -->
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <label class="block text-sm font-semibold text-slate-700">
+                                    सेवा चुनें (Select Service) <span class="text-red-500">*</span>
+                                </label>
+                                <button type="button" onclick="switchView('docs')" class="text-xs font-bold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>सभी फॉर्म की दस्तावेज़ सूची देखें →</span>
+                                </button>
+                            </div>
+                            <select id="cust-service" required onchange="onServiceSelectChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white transition">
+                                <option value="">-- कृपया सेवा का चयन करें --</option>
+                            </select>
+
+                            <!-- Automatic Required Documents Checklist -->
+                            <div id="inline-required-docs-box" class="hidden mt-3 p-4 rounded-xl bg-amber-50/90 border border-amber-200 space-y-2.5 transition-all">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 id="inline-service-heading" class="text-xs sm:text-sm font-extrabold text-amber-950 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-clipboard-check text-amber-600"></i>
+                                        <span>आवश्यक दस्तावेज़ (Required Documents):</span>
+                                    </h4>
+                                    <div class="flex items-center gap-1.5">
+                                        <span id="inline-service-time" class="text-[11px] font-bold px-2 py-0.5 rounded bg-white text-amber-800 border border-amber-200"></span>
+                                        <button type="button" id="inline-copy-btn" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-900 text-white transition flex items-center gap-1">
+                                            <i class="fa-regular fa-copy"></i> Copy
+                                        </button>
+                                        <button type="button" id="inline-wa-btn" class="text-[11px] font-bold px-2 py-0.5 rounded bg-green-600 hover:bg-green-700 text-white transition flex items-center gap-1">
+                                            <i class="fa-brands fa-whatsapp"></i> Share
+                                        </button>
+                                    </div>
+                                </div>
+                                <ul id="inline-required-docs-list" class="space-y-1.5 text-xs text-slate-800 font-medium pt-0.5"></ul>
+                                <p id="inline-service-tip" class="text-[11px] text-amber-900 bg-white/90 px-2.5 py-1.5 rounded-lg border border-amber-200/80"></p>
+                            </div>
+                        </div>
+
+                        <!-- Service Note / Instructions -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                कार्य का विवरण / विशेष निर्देश (Optional Note)
+                            </label>
+                            <textarea id="cust-note" rows="2" placeholder="जैसे: रंगीन प्रिंट चाहिए, या पिता के नाम में सुधार करना है..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition"></textarea>
+                        </div>
+
+                        <!-- Urgent Toggle -->
+                        <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-bolt text-amber-600 text-lg"></i>
+                                <div>
+                                    <p class="text-sm font-bold text-amber-950">अर्जेंट प्राथमिकता (Urgent Priority)</p>
+                                    <p class="text-xs text-amber-800">तुरंत काम पूरा करवाने के लिए इसे चुनें</p>
+                                </div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="cust-urgent" class="sr-only peer" checked>
+                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                            </label>
+                        </div>
+
+                        <!-- Drag & Drop File Upload Zone -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                दस्तावेज़ / फोटो / सिग्नेचर अपलोड करें <span class="text-red-500">*</span>
+                            </label>
+                            <div id="drop-zone" onclick="document.getElementById('file-input').click()"
+                                class="border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50/40 hover:bg-blue-50 rounded-2xl p-6 text-center cursor-pointer transition-all group">
+                                <input type="file" id="file-input" multiple accept="image/*,.pdf" class="hidden" onchange="handleFilesSelected(this.files)">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                                </div>
+                                <p class="text-sm font-bold text-slate-800">फ़ाइलें चुनने के लिए यहाँ क्लिक करें या खींचकर छोड़ें</p>
+                                <p class="text-xs text-slate-500 mt-1">समर्थित फ़ाइलें: JPG, PNG, PDF (अधिकतम 5 फ़ाइलें, प्रति फ़ाइल 2MB तक)</p>
+                            </div>
+
+                            <!-- Selected Files Preview List -->
+                            <div id="selected-files-list" class="mt-3 space-y-2"></div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="btn-submit-request"
+                            class="w-full py-3.5 px-6 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>दस्तावेज़ जमा करें (Submit Request)</span>
+                        </button>
+                    </form>
+
+                    <!-- Generated Token Confirmation Card -->
+                    <div id="token-success-box" class="hidden m-6 p-5 bg-emerald-50 border-2 border-emerald-300 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-emerald-950 text-base">आपके दस्तावेज़ सफलतापूर्वक प्राप्त हो गए हैं!</h4>
+                                <p class="text-xs text-emerald-800">कृपया अपना Token ID संभाल कर रखें:</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-emerald-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400 block">आपका टोकन नंबर (Token ID)</span>
+                                <span id="generated-token-id" class="text-xl font-black text-blue-700 tracking-wide">OUS-0000</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="copyLastToken()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                                <a id="whatsapp-share-token" href="#" target="_blank" class="px-3 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+                                    <i class="fa-brands fa-whatsapp"></i> WhatsApp पर भेजें
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Status Tracker + Enquiry Card (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Live Status Tracker -->
+                    <div id="track-status-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-magnifying-glass-location"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base sm:text-lg">कार्य की स्थिति जांचें (Track Status)</h3>
+                                <p class="text-xs text-slate-500">Token ID या मोबाइल नंबर से स्टेटस देखें</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input type="text" id="track-query" placeholder="उदा. OUS-1001 या 9876543210"
+                                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm uppercase">
+                            <button onclick="trackRequestStatus()" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl text-sm transition shrink-0">
+                                खोजें
+                            </button>
+                        </div>
+
+                        <!-- Quick Demo Token Chips -->
+                        <div class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                            <span>उदाहरण टोकन:</span>
+                            <div id="sample-token-chips" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Track Result Area -->
+                        <div id="track-result-box" class="hidden pt-2 border-t border-slate-100 space-y-2.5"></div>
+                    </div>
+
+                    <!-- Cyber Cafe Services Info & Enquiry Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h4 class="font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-blue-600"></i>
+                            <span>ग्राहकों के लिए जरूरी निर्देश</span>
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check-circle text-green-600 mt-1"></i>
+                                <span>साफ और स्पष्ट फोटो या PDF ही अपलोड करें ताकि प्रिंट व फॉर्म भरने में गलती न हो।</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check-circle text-green-600 mt-1"></i>
+                                <span>सबमिट करने के बाद अपना <strong>Token ID</strong> संभाल कर रखें या WhatsApp पर सेव करें।</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check-circle text-green-600 mt-1"></i>
+                                <span>कार्य पूरा (Completed) होते ही आप काउंटर से अपनी रसीद प्राप्त कर सकते हैं।</span>
+                            </li>
+                        </ul>
+
+                        <!-- Dedicated Enquiry Contact Box -->
+                        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2.5">
+                            <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">साइबर कैफे पूछताछ केंद्र (Enquiry Contact)</p>
+                            <div class="grid grid-cols-1 gap-2 text-xs">
+                                <a id="card-call-link" href="tel:+918873002881" class="flex items-center justify-between p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-semibold transition">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fa-solid fa-phone text-blue-600"></i>
+                                        <span>मोबाइल / कॉल:</span>
+                                    </span>
+                                    <span class="cafe-phone-text font-bold">+91 88730-02881</span>
+                                </a>
+                                <a id="card-mail-link" href="mailto:onlineurgentservice@gmail.com" class="flex items-center justify-between p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold transition">
+                                    <span class="flex items-center gap-2 shrink-0">
+                                        <i class="fa-solid fa-envelope text-amber-600"></i>
+                                        <span>ईमेल (Email):</span>
+                                    </span>
+                                    <span class="cafe-email-text font-bold truncate ml-2">onlineurgentservice@gmail.com</span>
+                                </a>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+                                <span><i class="fa-regular fa-clock mr-1"></i> समय: सुबह 9:00 - रात 8:30</span>
+                                <a id="card-wa-link" href="https://wa.me/918873002881" target="_blank" class="font-bold text-green-600 hover:underline">
+                                    <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp पर पूछें
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. REQUIRED DOCUMENTS LIST VIEW (किस फॉर्म में क्या डॉक्यूमेंट) -->
+        <!-- ========================================================= -->
+        <section id="view-docs" class="hidden space-y-6">
+            <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white p-6 rounded-2xl shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold bg-white/15 text-amber-300 mb-2">
+                        <i class="fa-solid fa-list-check"></i> फॉर्म व सेवा अनुसार दस्तावेज़ सूची
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold">किस फॉर्म / काम के लिए कौन-कौन से दस्तावेज़ चाहिए?</h2>
+                    <p class="text-blue-100 text-xs sm:text-sm mt-1">
+                        आवेदन करने से पहले नीचे दी गई सूची से अपने सभी जरूरी दस्तावेज़ तैयार करें और सीधे अपलोड करें।
+                    </p>
+                </div>
+                <button onclick="switchView('customer')" class="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold rounded-xl text-sm shadow transition flex items-center justify-center gap-2 shrink-0">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>सीधे दस्तावेज़ अपलोड करें</span>
+                </button>
+            </div>
+
+            <!-- Search & Category Filter -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="docs-search-input" oninput="renderDocsGuide()"
+                        placeholder="फॉर्म या सेवा खोजें... (जैसे: राशन कार्ड, जाति, आय, निवास, पैन कार्ड, आधार, पासपोर्ट)"
+                        class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm">
+                </div>
+                    <button onclick="setDocsCategory('ALL')" id="doc-cat-ALL" class="doc-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white whitespace-nowrap">सभी 50 सेवाएं (All 50)</button>
+                    <button onclick="setDocsCategory('certificate')" id="doc-cat-certificate" class="doc-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">प्रमाण पत्र (RTPS)</button>
+                    <button onclick="setDocsCategory('idcard')" id="doc-cat-idcard" class="doc-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">पहचान पत्र व पासपोर्ट</button>
+                    <button onclick="setDocsCategory('land')" id="doc-cat-land" class="doc-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">जमीन व राजस्व</button>
+                    <button onclick="setDocsCategory('scheme')" id="doc-cat-scheme" class="doc-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">सरकारी योजना व पेंशन</button>
+                    <button onclick="setDocsCategory('forms')" id="doc-cat-forms" class="doc-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">ऑनलाइन फॉर्म व शिक्षा</button>
+                    <button onclick="setDocsCategory('other')" id="doc-cat-other" class="doc-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">प्रिंट, व्यापार व अन्य</button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="docs-guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+            <div id="docs-guide-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+                <i class="fa-regular fa-file-excel text-4xl text-slate-300 mb-2"></i>
+                <p class="font-bold text-slate-700">इस नाम से कोई सेवा नहीं मिली</p>
+                <p class="text-xs mt-1">कृपया दूसरा शब्द लिखकर खोजें या हमारे पूछताछ नंबर पर संपर्क करें।</p>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. ADMIN / OPERATOR DASHBOARD VIEW                        -->
+        <!-- ========================================================= -->
+        <section id="view-admin" class="hidden space-y-6">
+
+            <!-- Admin PIN Lock Screen -->
+            <div id="admin-lock-screen" class="max-w-md mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-7 text-center space-y-5 my-6">
+                <div class="w-16 h-16 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center mx-auto shadow">
+                    <i class="fa-solid fa-lock text-2xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">ऑपरेटर / एडमिन लॉगिन</h2>
+                    <p class="text-xs text-slate-500 mt-1">ग्राहकों के दस्तावेज़ देखने व प्रिंट करने के लिए Master Admin या Sub-Admin PIN दर्ज करें</p>
+                </div>
+                <form onsubmit="unlockAdmin(event)" class="space-y-4">
+                    <input type="password" id="admin-pin-input" maxlength="6" placeholder="PIN दर्ज करें (Master: 1234 | Sub-Admin: 5678)"
+                        class="w-full text-center tracking-widest text-lg font-bold px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                    <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm shadow transition">
+                        डैशबोर्ड खोलें (Unlock Dashboard)
+                    </button>
+                </form>
+                <p class="text-xs text-slate-400">Master Admin PIN: <strong>1234</strong> • Demo Sub-Admin PIN: <strong>5678</strong></p>
+            </div>
+
+            <!-- Admin Dashboard Main Content -->
+            <div id="admin-dashboard-content" class="hidden space-y-6">
+                <!-- Top Action Header -->
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-desktop text-blue-600"></i>
+                                <span>ऑपरेटर डॉक्यूमेंट डेस्क</span>
+                            </h2>
+                            <span id="logged-in-role-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">
+                                Master Admin
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">ग्राहकों द्वारा भेजे गए दस्तावेज़ देखें, डाउनलोड करें व कार्य स्थिति अपडेट करें</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-manage-subadmins" onclick="toggleSubAdminPanel()" class="px-3.5 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 border border-indigo-200 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-users-gear"></i>
+                            <span>Sub-Admin बनाएं / देखें</span>
+                        </button>
+                        <button id="btn-cafe-settings" onclick="toggleCafeSettings()" class="px-3.5 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 border border-blue-200 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>कैफे संपर्क सेटिंग्स</span>
+                        </button>
+                        <button onclick="toggleCustomServicePanel()" class="px-3.5 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-50 border border-amber-200 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-circle-plus"></i>
+                            <span>नई सेवा / दस्तावेज़ जोड़ें</span>
+                        </button>
+                        <button id="btn-reset-demo" onclick="resetDemoData()" class="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Reset Demo
+                        </button>
+                        <button onclick="lockAdmin()" class="px-3.5 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 rounded-xl transition">
+                            <i class="fa-solid fa-lock mr-1"></i> लॉक करें (Lock)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-Admin Create & Management Panel (Master Admin Only) -->
+                <div id="sub-admin-panel" class="hidden bg-white p-5 rounded-2xl border border-indigo-200 shadow-sm space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus text-indigo-600"></i>
+                                <span>नया Sub-Admin (स्टाफ ऑपरेटर) बनाएं और प्रबंधित करें</span>
+                            </h3>
+                            <p class="text-xs text-slate-500">Sub-Admin अपने अलग PIN से लॉगिन करके ग्राहकों के काम और दस्तावेज़ संभाल सकते हैं (मास्टर सेटिंग्स नहीं बदल सकते)।</p>
+                        </div>
+                        <button onclick="toggleSubAdminPanel()" class="text-slate-400 hover:text-slate-700 p-1">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <form onsubmit="createSubAdmin(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+                        <div class="sm:col-span-4">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Sub-Admin का नाम *</label>
+                            <input type="text" id="sub-admin-name" required placeholder="उदा. सोनू कुमार (Counter 2)"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर (Optional)</label>
+                            <input type="tel" id="sub-admin-mobile" maxlength="10" placeholder="उदा. 9876543210"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">लॉगिन PIN (4-6 अंक) *</label>
+                            <input type="text" id="sub-admin-pin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="जैसे: 4321"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-mono font-bold">
+                        </div>
+                        <div class="sm:col-span-3 flex items-end">
+                            <button type="submit" class="w-full py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-user-check"></i>
+                                <span>Sub-Admin बनाएं</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div>
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2.5">सक्रिय Sub-Admin सूची (Sub-Admin Accounts)</h4>
+                        <div id="sub-admin-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    </div>
+                </div>
+
+                <!-- Custom Service & Required Docs Manager Panel -->
+                <div id="custom-service-panel" class="hidden bg-white p-5 rounded-2xl border border-amber-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-file-circle-plus text-amber-600"></i>
+                                <span>नई सेवा और आवश्यक दस्तावेज़ जोड़ें (Add Custom Service Checklist)</span>
+                            </h3>
+                            <p class="text-xs text-slate-500">यहाँ जोड़ी गई सेवा फॉर्म ड्रॉपडाउन और दस्तावेज़ सूची दोनों में तुरंत दिख जाएगी।</p>
+                        </div>
+                        <button onclick="toggleCustomServicePanel()" class="text-slate-400 hover:text-slate-700 p-1">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+                    <form onsubmit="addCustomServiceGuide(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                        <div class="sm:col-span-6">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">सेवा / फॉर्म का नाम *</label>
+                            <input type="text" id="new-srv-title" required placeholder="उदा. जन्म / मृत्यु प्रमाण पत्र सुधार"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">श्रेणी (Category) *</label>
+                            <select id="new-srv-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                                <option value="certificate">प्रमाण पत्र (RTPS)</option>
+                                <option value="idcard">पहचान पत्र व पासपोर्ट</option>
+                                <option value="land">जमीन व राजस्व</option>
+                                <option value="scheme">सरकारी योजना व पेंशन</option>
+                                <option value="forms">ऑनलाइन फॉर्म व शिक्षा</option>
+                                <option value="other">प्रिंट, व्यापार व अन्य</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">अनुमानित समय</label>
+                            <input type="text" id="new-srv-time" placeholder="उदा. 10 मिनट / Urgent"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-8">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">आवश्यक दस्तावेज़ (कॉमा ',' से अलग करके लिखें) *</label>
+                            <input type="text" id="new-srv-docs" required placeholder="उदा. All family aadhaar card, Family photo, HOF mobile link"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-4 flex items-end">
+                            <button type="submit" class="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>सेवा सूची में जोड़ें</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Cyber Cafe Enquiry Contact Settings Panel -->
+                <div id="cafe-settings-panel" class="hidden bg-white p-5 rounded-2xl border border-blue-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-address-book text-blue-600"></i>
+                                <span>पूछताछ मोबाइल नंबर व ईमेल सेटिंग्स (Enquiry Contact Settings)</span>
+                            </h3>
+                            <p class="text-xs text-slate-500">यहाँ अपडेट करने पर पोर्टल के सभी कॉल, WhatsApp और Email लिंक तुरंत बदल जाएंगे।</p>
+                        </div>
+                        <button onclick="toggleCafeSettings()" class="text-slate-400 hover:text-slate-700 p-1">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+                    <form onsubmit="saveCafeSettingsForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">पूछताछ मोबाइल / WhatsApp नंबर</label>
+                            <input type="tel" id="setting-cafe-phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का नंबर"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">पूछताछ ईमेल आईडी (Email ID)</label>
+                            <input type="email" id="setting-cafe-email" required placeholder="cafe@gmail.com"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        </div>
+                        <button type="submit" class="py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>संपर्क विवरण सेव करें</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Summary Stats Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="text-xs font-semibold text-slate-500">कुल आवेदन (Total)</span>
+                        <p id="stat-total" class="text-2xl font-black text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 shadow-sm">
+                        <span class="text-xs font-semibold text-amber-800">लंबित (Pending)</span>
+                        <p id="stat-pending" class="text-2xl font-black text-amber-700 mt-1">0</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-2xl border border-blue-200 shadow-sm">
+                        <span class="text-xs font-semibold text-blue-800">प्रगति पर (In Progress)</span>
+                        <p id="stat-progress" class="text-2xl font-black text-blue-700 mt-1">0</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 shadow-sm">
+                        <span class="text-xs font-semibold text-emerald-800">पूर्ण (Completed)</span>
+                        <p id="stat-completed" class="text-2xl font-black text-emerald-700 mt-1">0</p>
+                    </div>
+                </div>
+
+                <!-- Filter & Search Toolbar -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 justify-between">
+                    <div class="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                        <button onclick="setAdminFilter('ALL')" id="filter-ALL" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white whitespace-nowrap">सभी (All)</button>
+                        <button onclick="setAdminFilter('Pending')" id="filter-Pending" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Pending</button>
+                        <button onclick="setAdminFilter('In Progress')" id="filter-In Progress" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">In Progress</button>
+                        <button onclick="setAdminFilter('Completed')" id="filter-Completed" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Completed</button>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                            <i class="fa-solid fa-search text-xs"></i>
+                        </span>
+                        <input type="text" id="admin-search" oninput="renderAdminRequests()" placeholder="नाम, मोबाइल या Token खोजें..."
+                            class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Requests Cards Container -->
+                <div id="admin-requests-list" class="space-y-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Document Preview Modal -->
+    <div id="doc-preview-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="truncate pr-4">
+                    <h3 id="modal-file-name" class="font-bold text-slate-900 text-sm truncate">Document Preview</h3>
+                    <p id="modal-file-meta" class="text-xs text-slate-500">Customer Attachment</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="modal-download-btn" href="#" download="document" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-download"></i> डाउनलोड
+                    </a>
+                    <button onclick="printPreviewDocument()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-print"></i> प्रिंट
+                    </button>
+                    <button onclick="closePreviewModal()" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="modal-preview-body" class="p-4 overflow-auto flex-grow flex items-center justify-center bg-slate-100 min-h-[320px]"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div class="font-semibold text-slate-700">
+                © 2026 <span class="text-blue-700">ऑनलाइन अर्जेंट सर्विस (Online Urgent Service)</span> — डिजिटल साइबर कैफे पोर्टल
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a id="footer-call-link" href="tel:+918873002881" class="hover:text-blue-700 font-semibold transition">
+                    <i class="fa-solid fa-phone text-blue-600 mr-1"></i> <span class="cafe-phone-text">+91 88730-02881</span>
+                </a>
+                <a id="footer-mail-link" href="mailto:onlineurgentservice@gmail.com" class="hover:text-amber-700 font-semibold transition">
+                    <i class="fa-solid fa-envelope text-amber-600 mr-1"></i> <span class="cafe-email-text">onlineurgentservice@gmail.com</span>
+                </a>
+                <span><i class="fa-solid fa-shield-halved text-green-600 mr-1"></i> 100% सुरक्षित दस्तावेज़ प्रबंधन</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application JavaScript Logic -->
+    <script>
+        const STORAGE_KEY = 'online_urgent_service_requests_v1';
+        const CAFE_SETTINGS_KEY = 'online_urgent_service_cafe_settings_v1';
+        const CUSTOM_DOCS_KEY = 'online_urgent_service_custom_docs_v1';
+        const SUB_ADMINS_KEY = 'online_urgent_service_sub_admins_v1';
+        const MASTER_ADMIN_PIN = '1234';
+
+        let selectedFilesBuffer = [];
+        let lastGeneratedToken = '';
+        let currentAdminFilter = 'ALL';
+        let currentDocsCategory = 'ALL';
+        let activeOtpCode = '';
+        let activeOtpMobile = '';
+        let verifiedMobileNumber = '';
+        let currentAdminSession = null;
+
+        // Complete 50 Services & Required Documents Checklist
+        const DEFAULT_SERVICE_DOCS_GUIDE = [
+            {
+                id: 'srv_01',
+                title: '1. जाति प्रमाण पत्र (Caste Certificate - Block / SDO / DM)',
+                category: 'certificate',
+                badge: 'RTPS Certificate',
+                time: '10 कार्यदिवस (Urgent उपलब्ध)',
+                icon: 'fa-file-contract',
+                docs: [
+                    'आवेदक का आधार कार्ड (आगे और पीछे)',
+                    'पासपोर्ट साइज फोटो (स्व-हस्ताक्षरित / Self-attested)',
+                    'पिता या पति का आधार कार्ड / जाति प्रमाण पत्र',
+                    'जमीन की रसीद / खतियान की कॉपी',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'फोटो पर आवेदक का हस्ताक्षर साफ होना चाहिए और पिता/पति का नाम आधार से मेल खाना चाहिए।'
+            },
+            {
+                id: 'srv_02',
+                title: '2. आय प्रमाण पत्र (Income Certificate)',
+                category: 'certificate',
+                badge: 'RTPS Certificate',
+                time: '10 कार्यदिवस (Urgent उपलब्ध)',
+                icon: 'fa-indian-rupee-sign',
+                docs: [
+                    'आवेदक का आधार कार्ड (आगे और पीछे)',
+                    'पासपोर्ट साइज फोटो (स्व-हस्ताक्षरित)',
+                    'परिवार की वार्षिक आय का विवरण (कृषि / व्यवसाय / वेतन)',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'छात्रवृत्ति या फॉर्म के लिए सही वार्षिक आय (जैसे ₹60,000 या ₹90,000) दर्ज कराएं।'
+            },
+            {
+                id: 'srv_03',
+                title: '3. निवास / आवासीय प्रमाण पत्र (Residence / Domicile Certificate)',
+                category: 'certificate',
+                badge: 'RTPS Certificate',
+                time: '10 कार्यदिवस (Urgent उपलब्ध)',
+                icon: 'fa-house-user',
+                docs: [
+                    'आवेदक का आधार कार्ड (आगे और पीछे)',
+                    'पासपोर्ट साइज फोटो (स्व-हस्ताक्षरित)',
+                    'बिजली बिल / वोटर आईडी / जमीन रसीद (पता प्रमाण)',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'थाना, पंचायत/वार्ड और अंचल का नाम सही-सही चुनें।'
+            },
+            {
+                id: 'srv_04',
+                title: '4. नॉन-क्रीमी लेयर प्रमाण पत्र (NCL Certificate - Bihar / Central)',
+                category: 'certificate',
+                badge: 'OBC / EBC NCL',
+                time: '15 - 21 दिन',
+                icon: 'fa-certificate',
+                docs: [
+                    'पुराना जाति, आय और निवास प्रमाण पत्र (RTPS से बना हुआ)',
+                    'आवेदक का आधार कार्ड और स्व-हस्ताक्षरित फोटो',
+                    'जमीन की रसीद / खतियान व शपथ पत्र (Form-XI / XVIII)',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'NCL बनाने से पहले वर्तमान वर्ष का जाति, आय और निवास प्रमाण पत्र होना अनिवार्य है।'
+            },
+            {
+                id: 'srv_05',
+                title: '5. आर्थिक रूप से कमजोर वर्ग प्रमाण पत्र (EWS Certificate)',
+                category: 'certificate',
+                badge: 'General EWS',
+                time: '15 - 21 दिन',
+                icon: 'fa-file-shield',
+                docs: [
+                    'आवेदक का आधार कार्ड और स्व-हस्ताक्षरित फोटो',
+                    'निवास व आय प्रमाण पत्र (वार्षिक आय 8 लाख से कम)',
+                    'जमीन की रसीद / फ्लैट विवरण व स्व-घोषणा पत्र',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'केवल सामान्य (General) वर्ग के आवेदक ही EWS के लिए पात्र हैं।'
+            },
+            {
+                id: 'srv_06',
+                title: '6. आचरण / चरित्र प्रमाण पत्र (Character Certificate - Police)',
+                category: 'certificate',
+                badge: 'Police Verification',
+                time: '14 कार्यदिवस',
+                icon: 'fa-user-shield',
+                docs: [
+                    'आवेदक का आधार कार्ड व वर्तमान निवास प्रमाण पत्र',
+                    'पासपोर्ट साइज रंगीन फोटो',
+                    'पिछले 2 वर्षों का पता विवरण व थाना का नाम',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'आवेदन के बाद संबंधित थाना में बुलाने पर मूल आधार कार्ड लेकर सत्यापन कराना होगा।'
+            },
+            {
+                id: 'srv_07',
+                title: '7. जन्म प्रमाण पत्र (Birth Certificate Online)',
+                category: 'certificate',
+                badge: 'Civil Registration',
+                time: '7 - 15 दिन',
+                icon: 'fa-baby',
+                docs: [
+                    'माता और पिता का आधार कार्ड',
+                    'अस्पताल डिस्चार्ज स्लिप / आंगनवाड़ी या मुखिया प्रमाण',
+                    'शादी कार्ड / राशन कार्ड (यदि विलंब से आवेदन हो)',
+                    'चालू मोबाइल नंबर'
+                ],
+                tip: 'जन्म के 21 दिन के भीतर आवेदन निःशुल्क होता है, अधिक देरी पर शपथ पत्र लगता है।'
+            },
+            {
+                id: 'srv_08',
+                title: '8. मृत्यु प्रमाण पत्र (Death Certificate Online)',
+                category: 'certificate',
+                badge: 'Civil Registration',
+                time: '7 - 15 दिन',
+                icon: 'fa-file-medical',
+                docs: [
+                    'मृतक का आधार कार्ड',
+                    'आवेदक (परिजन) का आधार कार्ड और मोबाइल नंबर',
+                    'अस्पताल मृत्यु रिपोर्ट / श्मशान या कब्रिस्तान पर्ची',
+                    'वार्ड पार्षद / मुखिया या सरपंच का अनुशंसा पत्र'
+                ],
+                tip: 'मृत्यु की सही तिथि और स्थान का प्रमाण संलग्न करें।'
+            },
+            {
+                id: 'srv_09',
+                title: '9. विवाह प्रमाण पत्र (Marriage Certificate)',
+                category: 'certificate',
+                badge: 'Marriage Registration',
+                time: '15 - 30 दिन',
+                icon: 'fa-ring',
+                docs: [
+                    'वर और वधू दोनों का आधार कार्ड व 10वीं मार्कशीट (आयु प्रमाण)',
+                    'वर-वधू की संयुक्त फोटो व 4-4 पासपोर्ट साइज फोटो',
+                    'शादी का कार्ड (Invitation Card) व विवाह स्थल की फोटो',
+                    '2 गवाहों (Witness) का आधार कार्ड व मोबाइल नंबर'
+                ],
+                tip: 'विवाह के समय वर की आयु 21 वर्ष और वधू की आयु 18 वर्ष पूर्ण होनी चाहिए।'
+            },
+            {
+                id: 'srv_10',
+                title: '10. दिव्यांगता प्रमाण पत्र / UDID कार्ड (Disability / UDID Card)',
+                category: 'certificate',
+                badge: 'Swavlamban UDID',
+                time: '15 - 30 दिन',
+                icon: 'fa-wheelchair',
+                docs: [
+                    'आवेदक का आधार कार्ड व पासपोर्ट साइज फोटो',
+                    'आवेदक का हस्ताक्षर या अंगूठे का निशान',
+                    'अस्पताल / डॉक्टर की दिव्यांगता जांच रिपोर्ट',
+                    'चालू मोबाइल नंबर और ब्लड ग्रुप जानकारी'
+                ],
+                tip: 'ऑनलाइन आवेदन के बाद सिविल सर्जन कार्यालय में मेडिकल बोर्ड जांच अनिवार्य है।'
+            },
+            {
+                id: 'srv_11',
+                title: '11. वंशावली प्रमाण पत्र (Vanshavali / Family Tree Certificate)',
+                category: 'certificate',
+                badge: 'Panchayat / Revenue',
+                time: '10 - 15 दिन',
+                icon: 'fa-sitemap',
+                docs: [
+                    'आवेदक का आधार कार्ड और फोटो',
+                    'खतियान / जमीन की रसीद की कॉपी',
+                    'परिवार के सभी सदस्यों का नाम, आयु व संबंध सूची',
+                    'शपथ पत्र (Affidavit) व सरपंच/वार्ड सदस्य की अनुशंसा'
+                ],
+                tip: 'जमीन बंटवारा या दाखिल-खारिज में वंशावली अत्यंत आवश्यक दस्तावेज़ है।'
+            },
+            {
+                id: 'srv_12',
+                title: '12. नया पैन कार्ड आवेदन (New PAN Card - NSDL / UTI)',
+                category: 'idcard',
+                badge: 'PAN Service',
+                time: '3 - 7 दिन (E-PAN 24 घंटे)',
+                icon: 'fa-id-card',
+                docs: [
+                    'आधार कार्ड (जन्मतिथि व मोबाइल नंबर लिंक के साथ)',
+                    '2 पासपोर्ट साइज रंगीन फोटो',
+                    'सफेद कागज पर स्पष्ट हस्ताक्षर',
+                    'पिता का पूरा नाम और चालू मोबाइल नंबर / ईमेल आईडी'
+                ],
+                tip: 'आधार में मोबाइल लिंक होने पर e-KYC से 24 घंटे में ई-पैन ईमेल पर आ जाता है।'
+            },
+            {
+                id: 'srv_13',
+                title: '13. पैन कार्ड सुधार / री-प्रिंट (PAN Correction / Reprint)',
+                category: 'idcard',
+                badge: 'PAN Correction',
+                time: '5 - 10 दिन',
+                icon: 'fa-id-card-clip',
+                docs: [
+                    'पुराने पैन कार्ड की कॉपी या पैन नंबर',
+                    'आधार कार्ड (सही नाम व जन्मतिथि के साथ)',
+                    '10वीं की मार्कशीट (नाम या जन्मतिथि सुधार के लिए)',
+                    '2 पासपोर्ट साइज फोटो व सफेद कागज पर हस्ताक्षर'
+                ],
+                tip: 'सुधार के लिए जो विवरण बदलना है, उसका वैध प्रमाण पत्र साथ लगाएं।'
+            },
+            {
+                id: 'srv_14',
+                title: '14. पैन-आधार लिंक सेवा (PAN-Aadhaar Link)',
+                category: 'idcard',
+                badge: 'Income Tax',
+                time: 'तुरंत आवेदन (2-4 दिन अपडेट)',
+                icon: 'fa-link',
+                docs: [
+                    'पैन कार्ड की कॉपी',
+                    'आधार कार्ड की कॉपी',
+                    'आधार से लिंक चालू मोबाइल नंबर (OTP के लिए)'
+                ],
+                tip: 'पैन और आधार में नाम तथा जन्मतिथि बिल्कुल एक समान होनी चाहिए।'
+            },
+            {
+                id: 'srv_15',
+                title: '15. आधार कार्ड प्रिंट / PVC कार्ड ऑर्डर (Aadhaar Print / PVC)',
+                category: 'idcard',
+                badge: 'UIDAI Service',
+                time: 'तुरंत प्रिंट / 7 दिन PVC',
+                icon: 'fa-address-card',
+                docs: [
+                    'आधार नंबर या 28-अंकों की एनरोलमेंट आईडी (EID)',
+                    'आधार से लिंक चालू मोबाइल नंबर (OTP के लिए)'
+                ],
+                tip: 'बिना मोबाइल लिंक वाले आधार के लिए भी ₹50 शुल्क पर सरकारी PVC कार्ड ऑर्डर हो जाता है।'
+            },
+            {
+                id: 'srv_16',
+                title: '16. आधार पता सुधार (Aadhaar Address Update Online)',
+                category: 'idcard',
+                badge: 'UIDAI Update',
+                time: '5 - 15 दिन',
+                icon: 'fa-map-location-dot',
+                docs: [
+                    'आधार कार्ड व आधार से लिंक चालू मोबाइल नंबर',
+                    'नया पता प्रमाण: वोटर आईडी / बिजली बिल / बैंक पासबुक / निवास प्रमाण पत्र',
+                    'मुखिया (HOF) का आधार कार्ड (यदि HOF आधारित सुधार हो)'
+                ],
+                tip: 'दस्तावेज़ पर नया पता स्पष्ट और पूरा लिखा होना चाहिए।'
+            },
+            {
+                id: 'srv_17',
+                title: '17. नया वोटर आईडी कार्ड (New Voter ID - Form 6)',
+                category: 'idcard',
+                badge: 'NVSP / ECI',
+                time: '15 - 30 दिन',
+                icon: 'fa-person-booth',
+                docs: [
+                    'आधार कार्ड और रंगीन पासपोर्ट साइज फोटो',
+                    'आयु प्रमाण: 10वीं मार्कशीट / जन्म प्रमाण पत्र / पैन कार्ड',
+                    'परिवार के किसी सदस्य का वोटर कार्ड (EPIC नंबर)',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: '18 वर्ष आयु पूर्ण कर चुके सभी नागरिक नया वोटर कार्ड बनवा सकते हैं।'
+            },
+            {
+                id: 'srv_18',
+                title: '18. वोटर आईडी सुधार / डाउनलोड (Voter Correction / e-EPIC)',
+                category: 'idcard',
+                badge: 'NVSP Form 8',
+                time: 'तुरंत डाउनलोड / 15 दिन सुधार',
+                icon: 'fa-user-pen',
+                docs: [
+                    'पुराना वोटर कार्ड (EPIC नंबर)',
+                    'आधार कार्ड (सुधार के प्रमाण के लिए)',
+                    'रंगीन पासपोर्ट साइज फोटो (यदि फोटो बदलनी हो)',
+                    'चालू मोबाइल नंबर (OTP के लिए)'
+                ],
+                tip: 'मोबाइल नंबर लिंक होने पर डिजिटल वोटर कार्ड (e-EPIC) तुरंत डाउनलोड हो जाता है।'
+            },
+            {
+                id: 'srv_19',
+                title: '19. नया पासपोर्ट आवेदन (New Passport Application)',
+                category: 'idcard',
+                badge: 'Passport Seva',
+                time: 'तत्काल Appointment',
+                icon: 'fa-passport',
+                docs: [
+                    'आधार कार्ड और पैन कार्ड / वोटर आईडी',
+                    '10वीं की मार्कशीट (ECNR श्रेणी के लिए अनिवार्य)',
+                    'जन्म प्रमाण पत्र या स्कूल सर्टिफिकेट',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'आधार, पैन और मार्कशीट में नाम, पिता का नाम व जन्मतिथि 100% समान होनी चाहिए।'
+            },
+            {
+                id: 'srv_20',
+                title: '20. पासपोर्ट रिन्यूअल / तत्काल (Passport Renewal / Tatkaal)',
+                category: 'idcard',
+                badge: 'Passport Seva',
+                time: 'तत्काल Appointment',
+                icon: 'fa-plane-departure',
+                docs: [
+                    'पुराना मूल पासपोर्ट (आगे व पीछे के पन्नों की कॉपी)',
+                    'आधार कार्ड और पैन कार्ड / वोटर आईडी',
+                    '10वीं मार्कशीट व चालू मोबाइल नंबर / ईमेल आईडी'
+                ],
+                tip: 'तत्काल पासपोर्ट के लिए 3 वैध पहचान दस्तावेज़ साथ रखना जरूरी है।'
+            },
+            {
+                id: 'srv_21',
+                title: '21. लर्निंग ड्राइविंग लाइसेंस (Learning Driving Licence - LL)',
+                category: 'idcard',
+                badge: 'Parivahan Sarathi',
+                time: '3 - 7 दिन (ऑनलाइन टेस्ट)',
+                icon: 'fa-motorcycle',
+                docs: [
+                    'आधार कार्ड (आधार से मोबाइल नंबर लिंक अनिवार्य)',
+                    '10वीं मार्कशीट या जन्म प्रमाण पत्र (आयु प्रमाण)',
+                    'सफेद कागज पर स्पष्ट हस्ताक्षर और फोटो',
+                    'ब्लड ग्रुप और चालू मोबाइल नंबर'
+                ],
+                tip: 'आधार e-KYC से घर बैठे या कैफे से ही ऑनलाइन लर्निंग टेस्ट दिया जा सकता है।'
+            },
+            {
+                id: 'srv_22',
+                title: '22. परमानेंट ड्राइविंग लाइसेंस / रिन्यूअल (Permanent DL)',
+                category: 'idcard',
+                badge: 'Parivahan RTO',
+                time: 'RTO Slot अनुसार',
+                icon: 'fa-car',
+                docs: [
+                    'लर्निंग लाइसेंस नंबर (जारी होने के 30 दिन बाद)',
+                    'आधार कार्ड और मूल लर्निंग लाइसेंस प्रिंट',
+                    'चालू मोबाइल नंबर (OTP के लिए)'
+                ],
+                tip: 'लर्निंग लाइसेंस बनने के 30 दिन से 180 दिन के भीतर परमानेंट DL के लिए आवेदन करें।'
+            },
+            {
+                id: 'srv_23',
+                title: '23. नया राशन कार्ड आवेदन (New Ration Card Apply)',
+                category: 'scheme',
+                badge: 'EPDS Ration Card',
+                time: '15 - 30 दिन',
+                icon: 'fa-wheat-awn',
+                docs: [
+                    'परिवार के सभी सदस्यों का आधार कार्ड',
+                    'परिवार की साफ ग्रुप फोटो (Family Photo)',
+                    'मुखिया (Head of Family - महिला) का आधार लिंक मोबाइल नंबर अनिवार्य',
+                    'मुखिया का जाति, आवासीय और आय प्रमाण पत्र',
+                    'मुखिया के बैंक पासबुक की कॉपी व हस्ताक्षर'
+                ],
+                tip: 'राशन कार्ड में परिवार की वरिष्ठ महिला सदस्य को मुखिया (HOF) बनाया जाता है।'
+            },
+            {
+                id: 'srv_24',
+                title: '24. राशन कार्ड में नाम जोड़ना / हटाना / सुधार (Ration Card Update)',
+                category: 'scheme',
+                badge: 'EPDS Correction',
+                time: '15 - 30 दिन',
+                icon: 'fa-users-gear',
+                docs: [
+                    'मौजूदा राशन कार्ड नंबर व सभी सदस्यों के आधार कार्ड',
+                    'नए सदस्य का जन्म प्रमाण पत्र या विवाह प्रमाण पत्र',
+                    'मुखिया का आवासीय व आय प्रमाण पत्र व बैंक पासबुक',
+                    'परिवार की नई ग्रुप फोटो व मुखिया का मोबाइल नंबर'
+                ],
+                tip: 'सभी सदस्यों की आधार e-KYC पूर्ण होना आवश्यक है।'
+            },
+            {
+                id: 'srv_25',
+                title: '25. आयुष्मान भारत हेल्थ कार्ड (Ayushman Card - 5 लाख इलाज)',
+                category: 'scheme',
+                badge: 'PM-JAY / BIS',
+                time: 'तुरंत (10 मिनट)',
+                icon: 'fa-heart-pulse',
+                docs: [
+                    'आधार कार्ड (आधार से मोबाइल नंबर लिंक हो)',
+                    'राशन कार्ड नंबर या PM-JAY लेटर',
+                    'चालू मोबाइल नंबर (OTP या बायोमेट्रिक के लिए)'
+                ],
+                tip: 'राशन कार्ड धारक सभी परिवार आयुष्मान कार्ड बनवाने के पात्र हैं।'
+            },
+            {
+                id: 'srv_26',
+                title: '26. ई-श्रम कार्ड पंजीकरण / अपडेट (e-Shram Card)',
+                category: 'scheme',
+                badge: 'NDUW Shramik',
+                time: 'तुरंत (5 मिनट)',
+                icon: 'fa-helmet-safety',
+                docs: [
+                    'आधार कार्ड (आधार से लिंक मोबाइल नंबर अनिवार्य)',
+                    'बैंक पासबुक (खाता संख्या व IFSC कोड)',
+                    'नॉमिनी (Nominee) का नाम, जन्मतिथि व आधार विवरण'
+                ],
+                tip: 'असंगठित क्षेत्र के 16 से 59 वर्ष के कामगार ई-श्रम कार्ड बनवा सकते हैं।'
+            },
+            {
+                id: 'srv_27',
+                title: '27. बिहार / नेशनल छात्रवृत्ति आवेदन (Scholarship - NSP / PMS)',
+                category: 'forms',
+                badge: 'Post Matric / NSP',
+                time: '15 - 20 मिनट',
+                icon: 'fa-graduation-cap',
+                docs: [
+                    'आधार कार्ड और बैंक पासबुक (DBT / NPCI लिंक)',
+                    'जाति, आय और निवास प्रमाण पत्र (नवीनतम)',
+                    'पिछली कक्षा की मार्कशीट व वर्तमान नामांकन रसीद',
+                    'कॉलेज का बोनाफाइड सर्टिफिकेट (Bonafide) व फोटो-साइन'
+                ],
+                tip: 'बैंक खाता आधार से NPCI/DBT सक्रिय होना अनिवार्य है, तभी छात्रवृत्ति राशि आएगी।'
+            },
+            {
+                id: 'srv_28',
+                title: '28. सरकारी नौकरी ऑनलाइन फॉर्म (SSC / Railway / BPSC / Police)',
+                category: 'forms',
+                badge: 'Govt Job Form',
+                time: '15 - 25 मिनट',
+                icon: 'fa-briefcase',
+                docs: [
+                    '10वीं, 12वीं, स्नातक की मार्कशीट और सर्टिफिकेट',
+                    'नवीनतम पासपोर्ट साइज फोटो (सफेद/हल्का बैकग्राउंड)',
+                    'हिंदी और अंग्रेजी में स्पष्ट हस्ताक्षर',
+                    'आधार कार्ड, चालू मोबाइल नंबर और ईमेल आईडी',
+                    'जाति / NCL / EWS / निवास प्रमाण पत्र'
+                ],
+                tip: 'भर्ती नोटिफिकेशन के अनुसार फोटो पर नाम/तिथि या लाइव फोटो की जांच जरूर करें।'
+            },
+            {
+                id: 'srv_29',
+                title: '29. प्रवेश परीक्षा व कॉलेज नामांकन फॉर्म (CUET / NEET / JEE / OFSS)',
+                category: 'forms',
+                badge: 'Admission / Exam',
+                time: '15 - 25 मिनट',
+                icon: 'fa-school',
+                docs: [
+                    '10वीं व 12वीं का एडमिट कार्ड / मार्कशीट व रोल नंबर',
+                    'आधार कार्ड, रंगीन पासपोर्ट फोटो और हस्ताक्षर',
+                    'जाति / EWS / दिव्यांग प्रमाण पत्र (आरक्षण के लिए)',
+                    'अभिभावक का नाम, मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'काउंसलिंग और एडमिट कार्ड के लिए खुद का चालू ईमेल और मोबाइल नंबर दें।'
+            },
+            {
+                id: 'srv_30',
+                title: '30. एडमिट कार्ड / रिजल्ट / आंसर की डाउनलोड (Admit Card & Result)',
+                category: 'forms',
+                badge: 'Instant Download',
+                time: 'तुरंत (2 मिनट)',
+                icon: 'fa-file-arrow-down',
+                docs: [
+                    'रजिस्ट्रेशन नंबर / रोल नंबर / एप्लीकेशन आईडी',
+                    'जन्मतिथि (Date of Birth) या पासवर्ड'
+                ],
+                tip: 'परीक्षा केंद्र पर ले जाने के लिए एडमिट कार्ड के साथ मूल आधार कार्ड भी रखें।'
+            },
+            {
+                id: 'srv_31',
+                title: '31. जमीन दाखिल-खारिज आवेदन (Land Mutation Online)',
+                category: 'land',
+                badge: 'Bihar Bhumi',
+                time: '30 - 60 दिन',
+                icon: 'fa-landmark',
+                docs: [
+                    'जमीन के केवाला / रजिस्ट्री दस्तावेज़ की संपूर्ण PDF',
+                    'विक्रेता की पुरानी जमाबंदी / रसीद की कॉपी',
+                    'क्रेता (खरीददार) का आधार कार्ड व मोबाइल नंबर',
+                    'वंशावली व शपथ पत्र (यदि बंटवारा या पुश्तैनी जमीन हो)'
+                ],
+                tip: 'सभी पन्नों को साफ स्कैन करके 1 ही PDF फाइल में अपलोड करना बेहतर होता है।'
+            },
+            {
+                id: 'srv_32',
+                title: '32. जमीन परिमार्जन प्लस सुधार (Parimarjan Plus - Jamabandi)',
+                category: 'land',
+                badge: 'Revenue Dept',
+                time: '15 - 30 दिन',
+                icon: 'fa-file-signature',
+                docs: [
+                    'पुराना खतियान / केवाला / दाखिल-खारिज आदेश की कॉपी',
+                    'पुरानी ऑफलाइन मालगुजारी रसीद की प्रति',
+                    'जमाबंदी पंजी-2 की प्रति व आवेदक का आधार कार्ड',
+                    'शपथ पत्र (Affidavit) व चालू मोबाइल नंबर'
+                ],
+                tip: 'ऑनलाइन जमाबंदी में नाम, खाता, खेसरा या रकबा गलत होने पर परिमार्जन कराएं।'
+            },
+            {
+                id: 'srv_33',
+                title: '33. ऑनलाइन लगान / जमीन रसीद काटना (Online Land Receipt)',
+                category: 'land',
+                badge: 'Bhulekh Lagan',
+                time: 'तुरंत (5 मिनट)',
+                icon: 'fa-receipt',
+                docs: [
+                    'जिला, अंचल, मौजा, भाग वर्तमान व पृष्ठ संख्या (या जमाबंदी नंबर)',
+                    'रैयत का नाम व चालू मोबाइल नंबर'
+                ],
+                tip: 'रसीद कटने के बाद उसकी PDF और प्रिंटआउट सुरक्षित रख लें।'
+            },
+            {
+                id: 'srv_34',
+                title: '34. भू-स्वामित्व प्रमाण पत्र (LPC - Land Possession Certificate)',
+                category: 'land',
+                badge: 'Revenue LPC',
+                time: '10 - 15 दिन',
+                icon: 'fa-map',
+                docs: [
+                    'अद्यतन (Current Year) ऑनलाइन जमीन रसीद',
+                    'आवेदक का आधार कार्ड व स्व-घोषणा शपथ पत्र',
+                    'जमीन के केवाला या खतियान की कॉपी व मोबाइल नंबर'
+                ],
+                tip: 'LPC बनाने के लिए वर्तमान वित्तीय वर्ष की रसीद कटी होनी चाहिए।'
+            },
+            {
+                id: 'srv_35',
+                title: '35. पीएम किसान सम्मान निधि आवेदन / e-KYC (PM-Kisan)',
+                category: 'scheme',
+                badge: 'PM Kisan',
+                time: 'तुरंत e-KYC / 15 दिन नया',
+                icon: 'fa-tractor',
+                docs: [
+                    'किसान का आधार कार्ड (आधार से मोबाइल नंबर लिंक अनिवार्य)',
+                    'स्वयं के नाम की अद्यतन जमीन रसीद / LPC',
+                    'बैंक पासबुक (DBT / आधार सीडिंग सक्रिय)',
+                    'चालू मोबाइल नंबर'
+                ],
+                tip: 'साल में ₹6,000 की किस्त पाने के लिए e-KYC और लैंड सीडिंग जरूरी है।'
+            },
+            {
+                id: 'srv_36',
+                title: '36. वृद्धा / विधवा / दिव्यांग पेंशन आवेदन (Social Security Pension)',
+                category: 'scheme',
+                badge: 'SSPMIS Pension',
+                time: '15 - 30 दिन',
+                icon: 'fa-hand-holding-heart',
+                docs: [
+                    'आधार कार्ड (वृद्धा पेंशन के लिए आयु 60 वर्ष या अधिक)',
+                    'वोटर आईडी कार्ड और बैंक पासबुक की कॉपी',
+                    'पासपोर्ट साइज रंगीन फोटो व चालू मोबाइल नंबर',
+                    'पति का मृत्यु प्रमाण पत्र (विधवा पेंशन) / दिव्यांगता प्रमाण पत्र'
+                ],
+                tip: 'पेंशनधारियों को हर साल जीवन प्रमाण पत्र (e-KYC) कराना भी आवश्यक होता है।'
+            },
+            {
+                id: 'srv_37',
+                title: '37. जीवन प्रमाण पत्र (Digital Life Certificate - Jeevan Pramaan)',
+                category: 'scheme',
+                badge: 'Pensioner KYC',
+                time: 'तुरंत (5 मिनट)',
+                icon: 'fa-fingerprint',
+                docs: [
+                    'पेंशनर का आधार कार्ड और PPO नंबर',
+                    'बैंक खाता संख्या व पेंशन जारी करने वाला विभाग',
+                    'चालू मोबाइल नंबर व अंगूठे का बायोमेट्रिक सत्यापन'
+                ],
+                tip: 'प्रत्येक वर्ष नवंबर माह में जीवन प्रमाण पत्र जमा करना अनिवार्य है।'
+            },
+            {
+                id: 'srv_38',
+                title: '38. नया बिजली कनेक्शन / बिल भुगतान (New Electricity Connection)',
+                category: 'other',
+                badge: 'NBPDCL / SBPDCL',
+                time: 'तुरंत बिल / 7 दिन कनेक्शन',
+                icon: 'fa-bolt',
+                docs: [
+                    'आवेदक का आधार कार्ड व पासपोर्ट साइज फोटो',
+                    'जमीन की रसीद / केवाला / किरायानामा (स्वामित्व प्रमाण)',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'बिजली बिल जमा करने के लिए केवल Consumer ID (CA Number) पर्याप्त है।'
+            },
+            {
+                id: 'srv_39',
+                title: '39. ट्रेन / फ्लाइट / बस टिकट बुकिंग (IRCTC Ticket Booking)',
+                category: 'other',
+                badge: 'Tatkal & General',
+                time: 'तुरंत (5 मिनट)',
+                icon: 'fa-train',
+                docs: [
+                    'यात्रियों का पूरा नाम, आयु और लिंग (आधार अनुसार)',
+                    'यात्रा की तिथि, स्टेशन (कहाँ से कहाँ तक) व श्रेणी',
+                    'यात्री का चालू मोबाइल नंबर'
+                ],
+                tip: 'तत्काल टिकट के लिए सुबह 9:45 (AC) और 10:45 (Sleeper) से पहले विवरण भेज दें।'
+            },
+            {
+                id: 'srv_40',
+                title: '40. PF निकासी / पासबुक / UAN एक्टिवेशन (EPFO Service)',
+                category: 'other',
+                badge: 'EPFO Member',
+                time: 'तुरंत / 3-7 दिन क्लेम',
+                icon: 'fa-piggy-bank',
+                docs: [
+                    '12-अंकों का UAN नंबर और पासवर्ड',
+                    'आधार कार्ड (आधार से मोबाइल नंबर लिंक अनिवार्य)',
+                    'बैंक पासबुक या कैंसिल चेक (Clear Photo)',
+                    'पैन कार्ड (₹50,000 से अधिक निकासी पर)'
+                ],
+                tip: 'UAN पोर्टल पर आधार, पैन और बैंक KYC स्वीकृत होना जरूरी है।'
+            },
+            {
+                id: 'srv_41',
+                title: '41. उद्यम MSME व्यापार पंजीकरण (Udyam Registration Certificate)',
+                category: 'other',
+                badge: 'MSME Govt',
+                time: 'तुरंत (10 मिनट)',
+                icon: 'fa-shop',
+                docs: [
+                    'मालिक का आधार कार्ड (आधार से मोबाइल लिंक अनिवार्य)',
+                    'पैन कार्ड व बैंक खाता विवरण (IFSC सहित)',
+                    'दुकान / व्यवसाय का नाम, पता और कार्य का प्रकार',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'बैंक लोन, सरकारी टेंडर और करंट अकाउंट खोलने में उद्यम सर्टिफिकेट अनिवार्य है।'
+            },
+            {
+                id: 'srv_42',
+                title: '42. फूड लाइसेंस पंजीकरण (FSSAI Basic Food Licence)',
+                category: 'other',
+                badge: 'FSSAI Food',
+                time: '3 - 7 दिन',
+                icon: 'fa-utensils',
+                docs: [
+                    'आवेदक का आधार कार्ड, पैन कार्ड और पासपोर्ट फोटो',
+                    'दुकान / होटल का पता प्रमाण (बिजली बिल या रेंट एग्रीमेंट)',
+                    'खाद्य व्यवसाय की श्रेणी (किराना, होटल, मिठाई, डेयरी आदि)',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'किसी भी खाद्य व्यवसाय या दुकान के लिए FSSAI रजिस्ट्रेशन कानूनी रूप से जरूरी है।'
+            },
+            {
+                id: 'srv_43',
+                title: '43. जीएसटी पंजीकरण / रिटर्न (GST Registration)',
+                category: 'other',
+                badge: 'GST Portal',
+                time: '3 - 7 दिन',
+                icon: 'fa-file-invoice-dollar',
+                docs: [
+                    'प्रोप्राइटर का पैन कार्ड, आधार कार्ड और रंगीन फोटो',
+                    'व्यापार स्थल का बिजली बिल व रेंट एग्रीमेंट / NOC',
+                    'बैंक पासबुक या कैंसिल चेक',
+                    'चालू मोबाइल नंबर और ईमेल आईडी'
+                ],
+                tip: 'आधार प्रमाणीकरण (e-KYC) करने पर GST नंबर जल्दी जारी होता है।'
+            },
+            {
+                id: 'srv_44',
+                title: '44. वाहन आरसी ट्रांसफर / चालान भुगतान (Vahan RC & e-Challan)',
+                category: 'other',
+                badge: 'Parivahan Vahan',
+                time: 'तुरंत चालान / RTO प्रक्रिया',
+                icon: 'fa-truck-fast',
+                docs: [
+                    'गाड़ी का रजिस्ट्रेशन नंबर (RC) और चेसिस नंबर के अंतिम 5 अंक',
+                    'क्रेता और विक्रेता दोनों का आधार कार्ड व फोटो (RC ट्रांसफर हेतु)',
+                    'वैध इंश्योरेंस और प्रदूषण (PUC) प्रमाण पत्र',
+                    'चालू मोबाइल नंबर'
+                ],
+                tip: 'ऑनलाइन ट्रैफिक चालान भरने के लिए केवल गाड़ी नंबर या चालान नंबर भेजें।'
+            },
+            {
+                id: 'srv_45',
+                title: '45. बाइक / कार / हेल्थ इंश्योरेंस (Vehicle & Health Insurance)',
+                category: 'other',
+                badge: 'Instant Policy',
+                time: 'तुरंत (5 मिनट)',
+                icon: 'fa-shield-halved',
+                docs: [
+                    'गाड़ी की आरसी (RC) और पिछली पॉलिसी की कॉपी',
+                    'वाहन मालिक का आधार कार्ड, पैन कार्ड व मोबाइल नंबर'
+                ],
+                tip: 'तुरंत डिजिटल पॉलिसी PDF WhatsApp और ईमेल पर प्राप्त करें।'
+            },
+            {
+                id: 'srv_46',
+                title: '46. मनी ट्रांसफर / AEPS आधार निकासी / रिचार्ज (Banking Desk)',
+                category: 'other',
+                badge: 'Mini Bank',
+                time: 'तुरंत (2 मिनट)',
+                icon: 'fa-money-bill-transfer',
+                docs: [
+                    'लाभार्थी का बैंक खाता नंबर, IFSC कोड व नाम (मनी ट्रांसफर हेतु)',
+                    'आधार नंबर और अंगूठे का निशान (AEPS निकासी हेतु)'
+                ],
+                tip: 'बैंक छुट्टी के दिन भी आधार से नकद निकासी और मनी ट्रांसफर उपलब्ध है।'
+            },
+            {
+                id: 'srv_47',
+                title: '47. बायोडाटा / रिज्यूमे / हिंदी-अंग्रेजी टाइपिंग (Resume & Typing)',
+                category: 'other',
+                badge: 'DTP & Design',
+                time: '15 - 30 मिनट',
+                icon: 'fa-file-word',
+                docs: [
+                    'नाम, पता, मोबाइल, ईमेल और शैक्षणिक योग्यता विवरण',
+                    'कार्य अनुभव (Experience), कौशल (Skills) और पासपोर्ट फोटो',
+                    'शपथ पत्र या आवेदन का मैटर (हिंदी/अंग्रेजी टाइपिंग हेतु)'
+                ],
+                tip: 'आकर्षक प्रोफेशनल Resume PDF और प्रिंटआउट दोनों फॉर्मेट में मिलेगा।'
+            },
+            {
+                id: 'srv_48',
+                title: '48. अर्जेंट पासपोर्ट साइज फोटो (Urgent Passport Photo - 5 Min)',
+                category: 'other',
+                badge: 'HD Photo Print',
+                time: 'तुरंत (5 मिनट)',
+                icon: 'fa-camera',
+                docs: [
+                    'मोबाइल से खींची गई साफ सीधी फोटो (अच्छी रोशनी में)',
+                    'फोटो पर नाम या तिथि लिखनी हो तो नोट में बताएं'
+                ],
+                tip: 'बैकग्राउंड बदलकर (सफेद/नीला) हाई-क्वालिटी ग्लॉसी पेपर पर तुरंत प्रिंट मिलेगा।'
+            },
+            {
+                id: 'srv_49',
+                title: '49. कलर / B&W प्रिंटआउट, स्कैनिंग व लैमिनेशन (Urgent Printout)',
+                category: 'other',
+                badge: 'Laser Print',
+                time: 'तुरंत (2 मिनट)',
+                icon: 'fa-print',
+                docs: [
+                    'प्रिंट करने वाली PDF या फोटो फाइल अपलोड करें',
+                    'निर्देश लिखें: Color या Black & White, कितनी कॉपी, और लैमिनेशन चाहिए या नहीं'
+                ],
+                tip: 'आधार, पैन, मार्कशीट और सर्टिफिकेट के लिए वाटरप्रूफ लैमिनेशन उपलब्ध है।'
+            },
+            {
+                id: 'srv_50',
+                title: '50. अन्य ऑनलाइन कार्य / विशेष सहायता (Other Online Service)',
+                category: 'other',
+                badge: 'Custom Seva',
+                time: 'आवश्यकतानुसार',
+                icon: 'fa-layer-group',
+                docs: [
+                    'आवेदक का आधार कार्ड और चालू मोबाइल नंबर',
+                    'संबंधित फॉर्म, रसीद या सहायक दस्तावेज़',
+                    'कार्य का पूरा विवरण नीचे नोट बॉक्स में लिखें'
+                ],
+                tip: 'किसी भी अन्य सरकारी या निजी ऑनलाइन काम के लिए हमारे पूछताछ नंबर पर कॉल/WhatsApp करें।'
+            }
+        ];
+
+        // Sub-Admin Management
+        function loadSubAdmins() {
+            const defaults = [
+                {
+                    id: 'sub_demo_1',
+                    name: 'स्टाफ ऑपरेटर (Demo Staff)',
+                    mobile: '9876543210',
+                    pin: '5678',
+                    active: true,
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            try {
+                const raw = localStorage.getItem(SUB_ADMINS_KEY);
+                if (!raw) {
+                    localStorage.setItem(SUB_ADMINS_KEY, JSON.stringify(defaults));
+                    return defaults;
+                }
+                return JSON.parse(raw);
+            } catch (e) {
+                return defaults;
+            }
+        }
+
+        function saveSubAdmins(list) {
+            localStorage.setItem(SUB_ADMINS_KEY, JSON.stringify(list));
+        }
+
+        function toggleSubAdminPanel() {
+            if (!currentAdminSession || currentAdminSession.role !== 'master') {
+                showToast('केवल Master Admin ही Sub-Admin बना या बदल सकते हैं।', 'error');
+                return;
+            }
+            const panel = document.getElementById('sub-admin-panel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                renderSubAdmins();
+            }
+        }
+
+        function createSubAdmin(event) {
+            event.preventDefault();
+            if (!currentAdminSession || currentAdminSession.role !== 'master') return;
+
+            const name = document.getElementById('sub-admin-name').value.trim();
+            const mobile = document.getElementById('sub-admin-mobile').value.trim();
+            const pin = document.getElementById('sub-admin-pin').value.trim();
+
+            if (!name || !/^[0-9]{4,6}$/.test(pin)) {
+                showToast('कृपया नाम और 4 से 6 अंकों का सही PIN दर्ज करें।', 'error');
+                return;
+            }
+
+            const existing = loadSubAdmins();
+            if (pin === MASTER_ADMIN_PIN || existing.some(sa => sa.pin === pin)) {
+                showToast('यह PIN पहले से उपयोग में है। कृपया कोई अलग PIN चुनें।', 'error');
+                return;
+            }
+
+            existing.unshift({
+                id: 'sub_' + Date.now(),
+                name,
+                mobile,
+                pin,
+                active: true,
+                createdAt: new Date().toISOString()
+            });
+
+            saveSubAdmins(existing);
+            document.getElementById('sub-admin-name').value = '';
+            document.getElementById('sub-admin-mobile').value = '';
+            document.getElementById('sub-admin-pin').value = '';
+            renderSubAdmins();
+            showToast(`नया Sub-Admin "${name}" (PIN: ${pin}) सफलतापूर्वक बन गया!`, 'success');
+        }
+
+        function toggleSubAdminStatus(id) {
+            const list = loadSubAdmins();
+            const item = list.find(sa => sa.id === id);
+            if (!item) return;
+            item.active = !item.active;
+            saveSubAdmins(list);
+            renderSubAdmins();
+            showToast(`${item.name} को ${item.active ? 'सक्रिय (Active)' : 'निष्क्रिय (Disabled)'} कर दिया गया।`, 'info');
+        }
+
+        function deleteSubAdmin(id) {
+            let list = loadSubAdmins();
+            const target = list.find(sa => sa.id === id);
+            list = list.filter(sa => sa.id !== id);
+            saveSubAdmins(list);
+            renderSubAdmins();
+            if (target) {
+                showToast(`Sub-Admin "${target.name}" हटा दिया गया।`, 'info');
+            }
+        }
+
+        function renderSubAdmins() {
+            const container = document.getElementById('sub-admin-list');
+            if (!container) return;
+            const list = loadSubAdmins();
+
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 col-span-2 bg-slate-50 p-4 rounded-xl border border-slate-200">अभी कोई Sub-Admin नहीं बनाया गया है। ऊपर दिए गए फॉर्म से नया Sub-Admin बनाएं।</p>`;
+                return;
+            }
+
+            container.innerHTML = list.map(sa => `
+                <div class="p-3.5 rounded-xl border ${sa.active ? 'border-slate-200 bg-white' : 'border-red-200 bg-red-50/40'} flex items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-slate-900 text-sm">${escapeHtml(sa.name)}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sa.active ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
+                                ${sa.active ? 'Active' : 'Disabled'}
+                            </span>
+                        </div>
+                        <div class="text-xs text-slate-500 flex flex-wrap items-center gap-3">
+                            <span><i class="fa-solid fa-key text-indigo-600 mr-1"></i>PIN: <strong class="font-mono text-slate-800">${escapeHtml(sa.pin)}</strong></span>
+                            ${sa.mobile ? `<span><i class="fa-solid fa-phone mr-1"></i>${escapeHtml(sa.mobile)}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="toggleSubAdminStatus('${sa.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border ${sa.active ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100' : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'} transition">
+                            ${sa.active ? 'Disable' : 'Enable'}
+                        </button>
+                        <button type="button" onclick="deleteSubAdmin('${sa.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 transition" title="Sub-Admin हटाएं">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Service Checklist Functions
+        function loadAllServiceGuides() {
+            let custom = [];
+            try {
+                const raw = localStorage.getItem(CUSTOM_DOCS_KEY);
+                if (raw) custom = JSON.parse(raw);
+            } catch (e) {
+                custom = [];
+            }
+            return [...DEFAULT_SERVICE_DOCS_GUIDE, ...custom];
+        }
+
+        function formatServiceChecklistText(item) {
+            const settings = loadCafeSettings();
+            const bullets = item.docs.map((d, idx) => `${idx + 1}. ${d}`).join('\n');
+            return `📋 *${item.title}*\n` +
+                   `⏱️ समय: ${item.time || 'Fast Service'}\n\n` +
+                   `✅ *आवश्यक दस्तावेज़ (Required Documents):*\n${bullets}\n\n` +
+                   `🏪 *ऑनलाइन अर्जेंट सर्विस (Online Urgent Service)*\n` +
+                   `📞 पूछताछ: ${settings.phone}`;
+        }
+
+        function copyServiceChecklist(serviceId) {
+            const guides = loadAllServiceGuides();
+            const item = guides.find(g => g.id === serviceId);
+            if (!item) return;
+
+            const text = formatServiceChecklistText(item);
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('दस्तावेज़ सूची (Document List) कॉपी हो गई!', 'success');
+        }
+
+        function shareServiceChecklistWhatsApp(serviceId) {
+            const guides = loadAllServiceGuides();
+            const item = guides.find(g => g.id === serviceId);
+            if (!item) return;
+
+            const text = encodeURIComponent(formatServiceChecklistText(item));
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        function populateServiceDropdown() {
+            const select = document.getElementById('cust-service');
+            if (!select) return;
+            const currentVal = select.value;
+            const guides = loadAllServiceGuides();
+
+            select.innerHTML = `<option value="">-- कृपया 50 सेवाओं में से चयन करें --</option>` +
+                guides.map(g => `<option value="${escapeHtml(g.title)}">${escapeHtml(g.title)}</option>`).join('');
+
+            if (currentVal && Array.from(select.options).some(opt => opt.value === currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function onServiceSelectChange(selectedTitle) {
+            const box = document.getElementById('inline-required-docs-box');
+            const headingEl = document.getElementById('inline-service-heading');
+            const listEl = document.getElementById('inline-required-docs-list');
+            const timeEl = document.getElementById('inline-service-time');
+            const tipEl = document.getElementById('inline-service-tip');
+            const copyBtn = document.getElementById('inline-copy-btn');
+            const waBtn = document.getElementById('inline-wa-btn');
+
+            if (!selectedTitle) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            const guides = loadAllServiceGuides();
+            const match = guides.find(g => g.title === selectedTitle);
+            if (!match) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            headingEl.innerHTML = `<i class="fa-solid fa-clipboard-check text-amber-600"></i> <span>${match.title} के लिए आवश्यक दस्तावेज़:</span>`;
+            timeEl.textContent = `⏱️ ${match.time || 'Fast Service'}`;
+            copyBtn.onclick = () => copyServiceChecklist(match.id);
+            waBtn.onclick = () => shareServiceChecklistWhatsApp(match.id);
+
+            listEl.innerHTML = match.docs.map(doc => `
+                <li class="flex items-start gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-amber-200/80">
+                    <i class="fa-solid fa-circle-check text-green-600 mt-0.5 shrink-0"></i>
+                    <span>${doc}</span>
+                </li>
+            `).join('');
+
+            if (match.tip) {
+                tipEl.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i> <strong>नोट:</strong> ${match.tip}`;
+                tipEl.classList.remove('hidden');
+            } else {
+                tipEl.classList.add('hidden');
+            }
+
+            box.classList.remove('hidden');
+        }
+
+        function setDocsCategory(cat) {
+            currentDocsCategory = cat;
+            document.querySelectorAll('.doc-cat-btn').forEach(btn => {
+                btn.className = 'doc-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap';
+            });
+            const activeBtn = document.getElementById(`doc-cat-${cat}`);
+            if (activeBtn) {
+                activeBtn.className = 'doc-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white whitespace-nowrap';
+            }
+            renderDocsGuide();
+        }
+
+        function renderDocsGuide() {
+            const grid = document.getElementById('docs-guide-grid');
+            const empty = document.getElementById('docs-guide-empty');
+            if (!grid) return;
+
+            const query = (document.getElementById('docs-search-input')?.value || '').trim().toLowerCase();
+            const guides = loadAllServiceGuides();
+
+            const filtered = guides.filter(item => {
+                const matchesCat = currentDocsCategory === 'ALL' || item.category === currentDocsCategory;
+                const matchesQuery = !query ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.docs.some(d => d.toLowerCase().includes(query)) ||
+                    (item.tip && item.tip.toLowerCase().includes(query));
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                    <div class="p-5 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid ${item.icon || 'fa-file-lines'} text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-slate-900 text-base leading-snug">${item.title}</h3>
+                                <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">
+                                        ${item.badge || 'Cyber Cafe Service'}
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">
+                                        <i class="fa-regular fa-clock mr-1"></i>${item.time || 'Fast'}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                            <p class="text-xs font-extrabold text-slate-800 mb-2 flex items-center justify-between">
+                                <span>आवश्यक दस्तावेज़ (Required Documents):</span>
+                                <span class="text-[11px] font-semibold text-blue-700">${item.docs.length} Items</span>
+                            </p>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                                ${item.docs.map(doc => `
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-green-600 mt-1 shrink-0 text-xs"></i>
+                                        <span>${doc}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        ${item.tip ? `
+                            <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2">
+                                <i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i> <strong>नोट:</strong> ${item.tip}
+                            </p>
+                        ` : ''}
+                    </div>
+
+                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyServiceChecklist('${item.id}')"
+                                class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl text-xs transition flex items-center gap-1">
+                                <i class="fa-regular fa-copy text-blue-600"></i>
+                                <span>Copy</span>
+                            </button>
+                            <button type="button" onclick="shareServiceChecklistWhatsApp('${item.id}')"
+                                class="px-3 py-1.5 bg-green-50 hover:bg-green-100 text-green-800 border border-green-200 font-bold rounded-xl text-xs transition flex items-center gap-1">
+                                <i class="fa-brands fa-whatsapp text-green-600"></i>
+                                <span>WhatsApp</span>
+                            </button>
+                        </div>
+                        <button type="button" onclick="applyWithService('${item.title.replace(/'/g, "\\'")}')"
+                            class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>दस्तावेज़ अपलोड करें</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applyWithService(serviceTitle) {
+            switchView('customer');
+            populateServiceDropdown();
+            const select = document.getElementById('cust-service');
+            if (select) {
+                select.value = serviceTitle;
+                onServiceSelectChange(serviceTitle);
+            }
+            scrollToSection('upload-form-card');
+            showToast('सेवा चुन ली गई है! अब नीचे अपने दस्तावेज़ अपलोड करें।', 'info');
+        }
+
+        function toggleCustomServicePanel() {
+            const panel = document.getElementById('custom-service-panel');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        function addCustomServiceGuide(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-srv-title').value.trim();
+            const category = document.getElementById('new-srv-category').value;
+            const time = document.getElementById('new-srv-time').value.trim() || 'Fast Service';
+            const rawDocs = document.getElementById('new-srv-docs').value.trim();
+
+            if (!title || !rawDocs) return;
+
+            const docsArray = rawDocs.split(',').map(d => d.trim()).filter(Boolean);
+            let custom = [];
+            try {
+                const raw = localStorage.getItem(CUSTOM_DOCS_KEY);
+                if (raw) custom = JSON.parse(raw);
+            } catch (err) {
+                custom = [];
+            }
+
+            custom.push({
+                id: 'custom_' + Date.now(),
+                title,
+                category,
+                badge: 'Cyber Cafe Service',
+                time,
+                icon: 'fa-file-circle-check',
+                docs: docsArray,
+                tip: 'कृपया सभी दस्तावेज़ साफ और स्पष्ट स्कैन या फोटो खींचकर अपलोड करें।'
+            });
+
+            localStorage.setItem(CUSTOM_DOCS_KEY, JSON.stringify(custom));
+            populateServiceDropdown();
+            renderDocsGuide();
+
+            document.getElementById('new-srv-title').value = '';
+            document.getElementById('new-srv-time').value = '';
+            document.getElementById('new-srv-docs').value = '';
+            document.getElementById('custom-service-panel').classList.add('hidden');
+            showToast('नई सेवा और दस्तावेज़ सूची सफलतापूर्वक जोड़ दी गई!', 'success');
+        }
+
+        // Cafe Contact Settings
+        function loadCafeSettings() {
+            const defaults = {
+                phone: '8873002881',
+                email: 'onlineurgentservice@gmail.com'
+            };
+            try {
+                const raw = localStorage.getItem(CAFE_SETTINGS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        phone: (parsed.phone || defaults.phone).trim(),
+                        email: (parsed.email || defaults.email).trim()
+                    };
+                }
+            } catch (e) {
+                console.error('Failed to load cafe settings:', e);
+            }
+            return defaults;
+        }
+
+        function formatIndianPhone(raw) {
+            const digits = (raw || '').replace(/\D/g, '');
+            if (digits.length === 10) {
+                return `+91 ${digits.slice(0, 5)}-${digits.slice(5)}`;
+            }
+            return raw;
+        }
+
+        function applyCafeSettingsToUI() {
+            const settings = loadCafeSettings();
+            const digits = settings.phone.replace(/\D/g, '');
+            const formattedPhone = formatIndianPhone(digits);
+
+            document.querySelectorAll('.cafe-phone-text').forEach(el => { el.textContent = formattedPhone; });
+            document.querySelectorAll('.cafe-email-text').forEach(el => { el.textContent = settings.email; });
+
+            ['top-call-link', 'hero-call-link', 'card-call-link', 'footer-call-link'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = `tel:+91${digits}`;
+            });
+
+            ['top-wa-link', 'hero-wa-link', 'card-wa-link'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = `https://wa.me/91${digits}`;
+            });
+
+            ['top-mail-link', 'hero-mail-link', 'card-mail-link', 'footer-mail-link'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = `mailto:${settings.email}`;
+            });
+
+            const phoneInput = document.getElementById('setting-cafe-phone');
+            const emailInput = document.getElementById('setting-cafe-email');
+            if (phoneInput) phoneInput.value = digits;
+            if (emailInput) emailInput.value = settings.email;
+        }
+
+        function toggleCafeSettings() {
+            const panel = document.getElementById('cafe-settings-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                applyCafeSettingsToUI();
+            }
+        }
+
+        function saveCafeSettingsForm(event) {
+            event.preventDefault();
+            const phone = document.getElementById('setting-cafe-phone').value.trim().replace(/\D/g, '');
+            const email = document.getElementById('setting-cafe-email').value.trim();
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                showToast('कृपया 10 अंकों का सही मोबाइल नंबर लिखें।', 'error');
+                return;
+            }
+            if (!email) {
+                showToast('कृपया सही ईमेल आईडी लिखें।', 'error');
+                return;
+            }
+
+            localStorage.setItem(CAFE_SETTINGS_KEY, JSON.stringify({ phone, email }));
+            applyCafeSettingsToUI();
+            document.getElementById('cafe-settings-panel').classList.add('hidden');
+            showToast('पूछताछ मोबाइल नंबर और ईमेल अपडेट हो गए हैं!', 'success');
+        }
+
+        // Sample Initial Requests
+        function createPlaceholderDataUrl(label, bgColor = '#1e3a8a') {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380">
+                <rect width="100%" height="100%" fill="${bgColor}"/>
+                <rect x="24" y="24" width="552" height="332" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+                <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="bold">${label}</text>
+                <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="16">ऑनलाइन अर्जेंट सर्विस - Sample Preview</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        const SAMPLE_REQUESTS = [
+            {
+                token: 'OUS-1001',
+                name: 'अमित कुमार शर्मा',
+                mobile: '9876543210',
+                mobileVerified: true,
+                email: 'amit.sharma@gmail.com',
+                service: 'जाति / आय / निवास प्रमाण पत्र (Caste / Income / Residence)',
+                note: 'निवास प्रमाण पत्र (Residence Certificate) अर्जेंट बनवाना है।',
+                urgent: true,
+                status: 'In Progress',
+                createdAt: new Date(Date.now() - 3600 * 1000 * 2).toISOString(),
+                files: [
+                    {
+                        name: 'Aadhaar_Card_Front_Back.jpg',
+                        type: 'image/svg+xml',
+                        size: 245000,
+                        dataUrl: createPlaceholderDataUrl('AADHAAR CARD - AMIT KUMAR', '#1e40af')
+                    },
+                    {
+                        name: 'Passport_Photo_Sign.png',
+                        type: 'image/svg+xml',
+                        size: 112000,
+                        dataUrl: createPlaceholderDataUrl('PHOTO & SIGNATURE', '#0f766e')
+                    }
+                ]
+            },
+            {
+                token: 'OUS-1002',
+                name: 'प्रिया वर्मा',
+                mobile: '9123456780',
+                mobileVerified: true,
+                email: '',
+                service: 'पैन कार्ड नया / सुधार (PAN Card New / Correction)',
+                note: 'नया पैन कार्ड आवेदन (Father Name: राजेश वर्मा)',
+                urgent: false,
+                status: 'Pending',
+                createdAt: new Date(Date.now() - 3600 * 1000 * 5).toISOString(),
+                files: [
+                    {
+                        name: 'Priya_Aadhaar_Scan.jpg',
+                        type: 'image/svg+xml',
+                        size: 310000,
+                        dataUrl: createPlaceholderDataUrl('AADHAAR SCAN - PRIYA VERMA', '#4338ca')
+                    }
+                ]
+            }
+        ];
+
+        function loadRequests() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_REQUESTS));
+                    return [...SAMPLE_REQUESTS];
+                }
+                return JSON.parse(raw);
+            } catch (e) {
+                console.error('Storage read error:', e);
+                return [...SAMPLE_REQUESTS];
+            }
+        }
+
+        function saveRequests(requests) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
+                return true;
+            } catch (e) {
+                showToast('स्टोरेज फुल हो गया है! कृपया कुछ पुराने आवेदन हटाएं या छोटी फ़ाइल अपलोड करें।', 'error');
+                return false;
+            }
+        }
+
+        function resetDemoData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_REQUESTS));
+            renderSampleTokenChips();
+            renderAdminRequests();
+            showToast('डेमो डेटा रीसेट कर दिया गया है।', 'info');
+        }
+
+        // View Navigation & Utilities
+        function switchView(viewName) {
+            const custView = document.getElementById('view-customer');
+            const docsView = document.getElementById('view-docs');
+            const adminView = document.getElementById('view-admin');
+            const btnCust = document.getElementById('btn-nav-customer');
+            const btnDocs = document.getElementById('btn-nav-docs');
+            const btnAdmin = document.getElementById('btn-nav-admin');
+
+            const activeCls = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-blue-700 shadow-sm flex items-center justify-center gap-1.5 whitespace-nowrap';
+            const inactiveCls = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 whitespace-nowrap';
+
+            custView.classList.add('hidden');
+            docsView.classList.add('hidden');
+            adminView.classList.add('hidden');
+            btnCust.className = inactiveCls;
+            btnDocs.className = inactiveCls;
+            btnAdmin.className = inactiveCls;
+
+            if (viewName === 'customer') {
+                custView.classList.remove('hidden');
+                btnCust.className = activeCls;
+            } else if (viewName === 'docs') {
+                docsView.classList.remove('hidden');
+                btnDocs.className = activeCls;
+                renderDocsGuide();
+            } else {
+                adminView.classList.remove('hidden');
+                btnAdmin.className = activeCls;
+                if (currentAdminSession) {
+                    applyAdminSessionUI();
+                    renderAdminRequests();
+                }
+            }
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                error: 'bg-red-900 text-white border-red-700',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-red-400',
+                info: 'fa-circle-info text-blue-400'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-xs sm:text-sm font-medium pointer-events-auto transition-all`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes) return '0 KB';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        function formatDateTime(iso) {
+            try {
+                const d = new Date(iso);
+                return d.toLocaleString('hi-IN', {
+                    day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+                });
+            } catch {
+                return '';
+            }
+        }
+
+        // File Drag & Drop Handling
+        const dropZone = document.getElementById('drop-zone');
+        if (dropZone) {
+            ['dragenter', 'dragover'].forEach(evtName => {
+                dropZone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.add('border-blue-600', 'bg-blue-100/60');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evtName => {
+                dropZone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove('border-blue-600', 'bg-blue-100/60');
+                });
+            });
+            dropZone.addEventListener('drop', (e) => {
+                if (e.dataTransfer && e.dataTransfer.files) {
+                    handleFilesSelected(e.dataTransfer.files);
+                }
+            });
+        }
+
+        function handleFilesSelected(fileList) {
+            const files = Array.from(fileList);
+            if (!files.length) return;
+
+            for (const file of files) {
+                if (selectedFilesBuffer.length >= 5) {
+                    showToast('आप एक बार में अधिकतम 5 फ़ाइलें ही अपलोड कर सकते हैं।', 'error');
+                    break;
+                }
+                if (file.size > 2 * 1024 * 1024) {
+                    showToast(`"${file.name}" 2MB से बड़ी है। कृपया छोटी फ़ाइल चुनें।`, 'error');
+                    continue;
+                }
+                selectedFilesBuffer.push(file);
+            }
+            document.getElementById('file-input').value = '';
+            renderSelectedFilesPreview();
+        }
+
+        function removeSelectedFile(index) {
+            selectedFilesBuffer.splice(index, 1);
+            renderSelectedFilesPreview();
+        }
+
+        function renderSelectedFilesPreview() {
+            const container = document.getElementById('selected-files-list');
+            if (selectedFilesBuffer.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            container.innerHTML = selectedFilesBuffer.map((file, idx) => {
+                const isPdf = file.type === 'application/pdf';
+                return `
+                    <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
+                        <div class="flex items-center gap-2.5 truncate pr-2">
+                            <i class="fa-solid ${isPdf ? 'fa-file-pdf text-red-500' : 'fa-file-image text-blue-600'} text-base"></i>
+                            <div class="truncate">
+                                <p class="font-bold text-slate-800 truncate">${file.name}</p>
+                                <p class="text-slate-400">${formatBytes(file.size)}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="removeSelectedFile(${idx})" class="text-slate-400 hover:text-red-600 p-1 transition" title="हटाएं">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function fileToDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Mobile OTP Verification
+        function onMobileInputChange() {
+            const currentVal = document.getElementById('cust-mobile').value.trim();
+            if (verifiedMobileNumber && currentVal !== verifiedMobileNumber) {
+                resetMobileVerification(false);
+            }
+        }
+
+        function resetMobileVerification(focusInput = false) {
+            verifiedMobileNumber = '';
+            activeOtpCode = '';
+            activeOtpMobile = '';
+
+            const mobileInput = document.getElementById('cust-mobile');
+            const sendBtn = document.getElementById('btn-send-otp');
+            const verifiedBadge = document.getElementById('mobile-verified-badge');
+            const otpBox = document.getElementById('mobile-otp-box');
+            const otpInput = document.getElementById('cust-otp-input');
+
+            if (mobileInput) {
+                mobileInput.readOnly = false;
+                mobileInput.classList.remove('bg-emerald-50/60', 'border-emerald-300', 'text-emerald-950', 'font-bold');
+            }
+            if (sendBtn) {
+                sendBtn.classList.remove('hidden');
+                sendBtn.innerHTML = `<i class="fa-solid fa-shield-halved"></i> <span>OTP भेजें</span>`;
+            }
+            if (verifiedBadge) verifiedBadge.classList.add('hidden');
+            if (otpBox) otpBox.classList.add('hidden');
+            if (otpInput) otpInput.value = '';
+
+            if (focusInput && mobileInput) mobileInput.focus();
+        }
+
+        function sendMobileOtp() {
+            const mobile = document.getElementById('cust-mobile').value.trim();
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                showToast('OTP भेजने के लिए कृपया 10 अंकों का सही मोबाइल नंबर लिखें।', 'error');
+                document.getElementById('cust-mobile').focus();
+                return;
+            }
+
+            activeOtpCode = String(Math.floor(1000 + Math.random() * 9000));
+            activeOtpMobile = mobile;
+
+            document.getElementById('otp-sent-hint').textContent = `+91 ${mobile} का वेरिफिकेशन OTP:`;
+            document.getElementById('otp-demo-code-pill').textContent = `OTP: ${activeOtpCode}`;
+
+            const waOtpMsg = encodeURIComponent(
+                `🔐 *ऑनलाइन अर्जेंट सर्विस - OTP Verification*\nआपका मोबाइल सत्यापन कोड (OTP) है: *${activeOtpCode}*\nकृपया इसे पोर्टल पर दर्ज करके अपना नंबर Verify करें।`
+            );
+            const waLink = document.getElementById('otp-whatsapp-link');
+            if (waLink) {
+                waLink.href = `https://wa.me/91${mobile}?text=${waOtpMsg}`;
+            }
+
+            document.getElementById('mobile-otp-box').classList.remove('hidden');
+            document.getElementById('cust-otp-input').value = '';
+            document.getElementById('cust-otp-input').focus();
+            document.getElementById('btn-send-otp').innerHTML = `<i class="fa-solid fa-rotate"></i> <span>Resend</span>`;
+
+            showToast(`OTP तैयार है: ${activeOtpCode} (सीधे भरें या WhatsApp पर पाएं)`, 'info');
+        }
+
+        function autoFillDemoOtp() {
+            if (!activeOtpCode) return;
+            document.getElementById('cust-otp-input').value = activeOtpCode;
+            verifyMobileOtp();
+        }
+
+        function verifyMobileOtp() {
+            const mobile = document.getElementById('cust-mobile').value.trim();
+            const enteredOtp = document.getElementById('cust-otp-input').value.trim();
+
+            if (!activeOtpCode || mobile !== activeOtpMobile) {
+                showToast('कृपया पहले इस नंबर पर नया OTP भेजें।', 'error');
+                return;
+            }
+
+            if (enteredOtp !== activeOtpCode) {
+                showToast('गलत OTP! कृपया सही 4 अंकों का OTP दर्ज करें।', 'error');
+                return;
+            }
+
+            verifiedMobileNumber = mobile;
+            activeOtpCode = '';
+
+            const mobileInput = document.getElementById('cust-mobile');
+            mobileInput.readOnly = true;
+            mobileInput.classList.add('bg-emerald-50/60', 'border-emerald-300', 'text-emerald-950', 'font-bold');
+
+            document.getElementById('btn-send-otp').classList.add('hidden');
+            document.getElementById('mobile-otp-box').classList.add('hidden');
+            document.getElementById('mobile-verified-badge').classList.remove('hidden');
+
+            showToast('मोबाइल नंबर सफलतापूर्वक सत्यापित (Verified) हो गया!', 'success');
+        }
+
+        // Customer Form Submission
+        async function handleCustomerSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('cust-name').value.trim();
+            const mobile = document.getElementById('cust-mobile').value.trim();
+            const email = document.getElementById('cust-email').value.trim();
+            const service = document.getElementById('cust-service').value;
+            const note = document.getElementById('cust-note').value.trim();
+            const urgent = document.getElementById('cust-urgent').checked;
+
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                showToast('कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।', 'error');
+                return;
+            }
+
+            if (verifiedMobileNumber !== mobile) {
+                showToast('कृपया फॉर्म जमा करने से पहले "OTP भेजें" पर क्लिक करके मोबाइल नंबर Verify करें।', 'error');
+                if (document.getElementById('mobile-otp-box').classList.contains('hidden')) {
+                    sendMobileOtp();
+                } else {
+                    document.getElementById('cust-otp-input').focus();
+                }
+                return;
+            }
+
+            if (selectedFilesBuffer.length === 0) {
+                showToast('कृपया कम से कम एक दस्तावेज़ या फोटो अपलोड करें।', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('btn-submit-request');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>अपलोड हो रहा है...</span>`;
+
+            try {
+                const encodedFiles = [];
+                for (const file of selectedFilesBuffer) {
+                    const dataUrl = await fileToDataUrl(file);
+                    encodedFiles.push({
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        dataUrl
+                    });
+                }
+
+                const existing = loadRequests();
+                const nextNumber = 1001 + existing.length + Math.floor(Math.random() * 90);
+                const token = `OUS-${nextNumber}`;
+
+                const newRequest = {
+                    token,
+                    name,
+                    mobile,
+                    mobileVerified: true,
+                    email,
+                    service,
+                    note,
+                    urgent,
+                    status: 'Pending',
+                    createdAt: new Date().toISOString(),
+                    files: encodedFiles
+                };
+
+                existing.unshift(newRequest);
+                if (!saveRequests(existing)) {
+                    return;
+                }
+
+                lastGeneratedToken = token;
+                document.getElementById('generated-token-id').textContent = token;
+
+                const cafePhone = (loadCafeSettings().phone || '8873002881').replace(/\D/g, '');
+                const waText = encodeURIComponent(
+                    `नमस्ते *ऑनलाइन अर्जेंट सर्विस*,\nमैंने अपने दस्तावेज़ अपलोड कर दिए हैं।\n*Token ID:* ${token}\n*नाम:* ${name}\n*मोबाइल:* ${mobile} (Verified ✓)\n*सेवा:* ${service}`
+                );
+                document.getElementById('whatsapp-share-token').href = `https://wa.me/91${cafePhone}?text=${waText}`;
+
+                document.getElementById('token-success-box').classList.remove('hidden');
+                document.getElementById('customer-request-form').reset();
+                resetMobileVerification(false);
+                document.getElementById('inline-required-docs-box').classList.add('hidden');
+                selectedFilesBuffer = [];
+                renderSelectedFilesPreview();
+                renderSampleTokenChips();
+                renderAdminRequests();
+
+                showToast(`दस्तावेज़ जमा हो गए! आपका Token ID: ${token}`, 'success');
+                scrollToSection('token-success-box');
+            } catch (err) {
+                console.error(err);
+                showToast('फ़ाइल अपलोड करने में त्रुटि हुई। कृपया पुनः प्रयास करें।', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>दस्तावेज़ जमा करें (Submit Request)</span>`;
+            }
+        }
+
+        function copyLastToken() {
+            if (!lastGeneratedToken) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = lastGeneratedToken;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast(`Token ID (${lastGeneratedToken}) कॉपी हो गया!`, 'info');
+        }
+
+        // Customer Status Tracker
+        function renderSampleTokenChips() {
+            const container = document.getElementById('sample-token-chips');
+            const requests = loadRequests().slice(0, 3);
+            container.innerHTML = requests.map(r => `
+                <button type="button" onclick="quickTrack('${r.token}')"
+                    class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-mono font-semibold transition">
+                    ${r.token}
+                </button>
+            `).join('');
+        }
+
+        function quickTrack(token) {
+            document.getElementById('track-query').value = token;
+            trackRequestStatus();
+        }
+
+        function trackRequestStatus() {
+            const query = document.getElementById('track-query').value.trim().toUpperCase();
+            const resultBox = document.getElementById('track-result-box');
+
+            if (!query) {
+                showToast('कृपया अपना Token ID या मोबाइल नंबर लिखें।', 'error');
+                return;
+            }
+
+            const requests = loadRequests();
+            const match = requests.find(r => r.token.toUpperCase() === query || r.mobile === query);
+
+            resultBox.classList.remove('hidden');
+            if (!match) {
+                resultBox.innerHTML = `
+                    <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-circle-xmark text-base"></i>
+                        <span>कोई रिकॉर्ड नहीं मिला। कृपया सही Token ID या मोबाइल नंबर जांचें।</span>
+                    </div>
+                `;
+                return;
+            }
+
+            const badge = getStatusBadge(match.status);
+            resultBox.innerHTML = `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono font-extrabold text-blue-700 text-base">${escapeHtml(match.token)}</span>
+                        ${badge}
+                    </div>
+                    <div class="text-slate-800 font-bold flex flex-wrap items-center gap-1.5">
+                        <span>${escapeHtml(match.name)}</span>
+                        <span class="text-xs font-normal text-slate-500">(${escapeHtml(match.mobile)})</span>
+                        ${match.mobileVerified !== false ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-circle-check mr-0.5"></i>Verified</span>` : ''}
+                    </div>
+                    <div class="text-xs text-slate-600"><strong>सेवा:</strong> ${escapeHtml(match.service)}</div>
+                    <div class="text-xs text-slate-500"><strong>दस्तावेज़:</strong> ${match.files.length} फ़ाइलें • <strong>समय:</strong> ${formatDateTime(match.createdAt)}</div>
+                </div>
+            `;
+        }
+
+        // Admin / Operator Logic
+        function unlockAdmin(event) {
+            event.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+
+            if (pin === MASTER_ADMIN_PIN) {
+                currentAdminSession = { role: 'master', name: 'Master Admin' };
+            } else {
+                const subAdmins = loadSubAdmins();
+                const matchedSub = subAdmins.find(sa => sa.pin === pin);
+                if (!matchedSub) {
+                    showToast('गलत PIN! Master PIN: 1234 या वैध Sub-Admin PIN दर्ज करें।', 'error');
+                    return;
+                }
+                if (!matchedSub.active) {
+                    showToast('यह Sub-Admin खाता वर्तमान में निष्क्रिय (Disabled) है।', 'error');
+                    return;
+                }
+                currentAdminSession = { role: 'sub', name: matchedSub.name, id: matchedSub.id };
+            }
+
+            document.getElementById('admin-lock-screen').classList.add('hidden');
+            document.getElementById('admin-dashboard-content').classList.remove('hidden');
+            document.getElementById('admin-pin-input').value = '';
+            applyAdminSessionUI();
+            renderAdminRequests();
+            showToast(`स्वागत है ${currentAdminSession.name}! डैशबोर्ड खुल गया है।`, 'success');
+        }
+
+        function applyAdminSessionUI() {
+            if (!currentAdminSession) return;
+            const roleBadge = document.getElementById('logged-in-role-badge');
+            const btnSubAdmin = document.getElementById('btn-manage-subadmins');
+            const btnSettings = document.getElementById('btn-cafe-settings');
+            const btnReset = document.getElementById('btn-reset-demo');
+
+            if (currentAdminSession.role === 'master') {
+                roleBadge.textContent = 'Master Admin';
+                roleBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200';
+                btnSubAdmin?.classList.remove('hidden');
+                btnSettings?.classList.remove('hidden');
+                btnReset?.classList.remove('hidden');
+            } else {
+                roleBadge.textContent = `Sub-Admin: ${currentAdminSession.name}`;
+                roleBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200';
+                btnSubAdmin?.classList.add('hidden');
+                btnSettings?.classList.add('hidden');
+                btnReset?.classList.add('hidden');
+                document.getElementById('sub-admin-panel')?.classList.add('hidden');
+                document.getElementById('cafe-settings-panel')?.classList.add('hidden');
+            }
+        }
+
+        function lockAdmin() {
+            currentAdminSession = null;
+            document.getElementById('admin-dashboard-content').classList.add('hidden');
+            document.getElementById('admin-lock-screen').classList.remove('hidden');
+            showToast('एडमिन डैशबोर्ड लॉक कर दिया गया है।', 'info');
+        }
+
+        function setAdminFilter(status) {
+            currentAdminFilter = status;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap';
+            });
+            const activeBtn = document.getElementById(`filter-${status}`);
+            if (activeBtn) {
+                activeBtn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white whitespace-nowrap';
+            }
+            renderAdminRequests();
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Completed') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-circle-check"></i> Completed</span>`;
+            }
+            if (status === 'In Progress') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200"><i class="fa-solid fa-spinner fa-spin"></i> In Progress</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200"><i class="fa-regular fa-clock"></i> Pending</span>`;
+        }
+
+        function renderAdminRequests() {
+            const requests = loadRequests();
+            const searchQuery = (document.getElementById('admin-search')?.value || '').trim().toLowerCase();
+
+            document.getElementById('stat-total').textContent = requests.length;
+            document.getElementById('stat-pending').textContent = requests.filter(r => r.status === 'Pending').length;
+            document.getElementById('stat-progress').textContent = requests.filter(r => r.status === 'In Progress').length;
+            document.getElementById('stat-completed').textContent = requests.filter(r => r.status === 'Completed').length;
+
+            const filtered = requests.filter(r => {
+                const matchesStatus = currentAdminFilter === 'ALL' || r.status === currentAdminFilter;
+                const matchesQuery = !searchQuery ||
+                    r.token.toLowerCase().includes(searchQuery) ||
+                    r.name.toLowerCase().includes(searchQuery) ||
+                    r.mobile.includes(searchQuery) ||
+                    (r.email && r.email.toLowerCase().includes(searchQuery)) ||
+                    r.service.toLowerCase().includes(searchQuery);
+                return matchesStatus && matchesQuery;
+            });
+
+            const container = document.getElementById('admin-requests-list');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-400">
+                        <i class="fa-regular fa-folder-open text-4xl mb-2"></i>
+                        <p class="text-sm font-semibold text-slate-600">कोई आवेदन नहीं मिला</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const isMaster = currentAdminSession && currentAdminSession.role === 'master';
+
+            container.innerHTML = filtered.map(req => {
+                const waNotifyMsg = encodeURIComponent(
+                    `नमस्ते *${req.name}*,\n*ऑनलाइन अर्जेंट सर्विस* से आपका आवेदन (*${req.token}*) की वर्तमान स्थिति: *${req.status}* है।`
+                );
+
+                return `
+                    <div class="bg-white rounded-2xl border ${req.urgent ? 'border-amber-300' : 'border-slate-200'} shadow-sm p-5 space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-mono font-black text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg text-xs">${escapeHtml(req.token)}</span>
+                                    ${req.urgent ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500 text-slate-950"><i class="fa-solid fa-bolt mr-1"></i>URGENT</span>` : ''}
+                                    ${getStatusBadge(req.status)}
+                                    <span class="text-xs text-slate-400">${formatDateTime(req.createdAt)}</span>
+                                </div>
+                                <h3 class="text-base font-extrabold text-slate-900 pt-1">
+                                    ${escapeHtml(req.name)}
+                                    <span class="text-xs font-semibold text-slate-500 ml-2">
+                                        <i class="fa-solid fa-phone mr-1"></i>${escapeHtml(req.mobile)}
+                                    </span>
+                                    ${req.mobileVerified !== false ? `
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 ml-1.5 align-middle">
+                                            <i class="fa-solid fa-circle-check"></i> Mobile Verified
+                                        </span>
+                                    ` : ''}
+                                    ${req.email ? `
+                                        <span class="text-xs font-semibold text-slate-500 ml-2">
+                                            <i class="fa-solid fa-envelope mr-1"></i>${escapeHtml(req.email)}
+                                        </span>
+                                    ` : ''}
+                                </h3>
+                                <p class="text-xs font-bold text-indigo-700">${escapeHtml(req.service)}</p>
+                            </div>
+
+                            <!-- Status & Action Controls -->
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select onchange="updateRequestStatus('${req.token}', this.value)"
+                                    class="text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <option value="Pending" ${req.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="In Progress" ${req.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                    <option value="Completed" ${req.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                                </select>
+                                <a href="https://wa.me/91${req.mobile}?text=${waNotifyMsg}" target="_blank"
+                                    class="px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition" title="ग्राहक को WhatsApp सूचना दें">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> Notify
+                                </a>
+                                ${isMaster ? `
+                                    <button onclick="deleteRequest('${req.token}')" class="px-2.5 py-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-xs transition" title="हटाएं (केवल Master Admin)">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        ${req.note ? `
+                            <div class="text-xs bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-slate-700">
+                                <strong class="text-slate-900">ग्राहक का नोट:</strong> ${escapeHtml(req.note)}
+                            </div>
+                        ` : ''}
+
+                        <!-- Attached Documents Grid -->
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 mb-2">संलग्न दस्तावेज़ (${req.files.length}):</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                                ${req.files.map((file, fIdx) => {
+                                    const isPdf = file.type === 'application/pdf';
+                                    return `
+                                        <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 transition">
+                                            <div class="flex items-center gap-2 truncate pr-2">
+                                                <i class="fa-solid ${isPdf ? 'fa-file-pdf text-red-500' : 'fa-image text-blue-600'} text-base shrink-0"></i>
+                                                <div class="truncate">
+                                                    <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(file.name)}</p>
+                                                    <p class="text-[11px] text-slate-400">${formatBytes(file.size)}</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-1 shrink-0">
+                                                <button onclick="openPreviewModal('${req.token}', ${fIdx})" class="px-2.5 py-1.5 bg-white hover:bg-blue-600 text-slate-700 hover:text-white border border-slate-200 rounded-lg text-xs font-bold transition" title="देखें / प्रिंट करें">
+                                                    <i class="fa-solid fa-eye"></i>
+                                                </button>
+                                                <a href="${file.dataUrl}" download="${escapeHtml(file.name)}" class="px-2.5 py-1.5 bg-white hover:bg-emerald-600 text-slate-700 hover:text-white border border-slate-200 rounded-lg text-xs font-bold transition" title="डाउनलोड">
+                                                    <i class="fa-solid fa-download"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateRequestStatus(token, newStatus) {
+            const requests = loadRequests();
+            const target = requests.find(r => r.token === token);
+            if (!target) return;
+            target.status = newStatus;
+            saveRequests(requests);
+            renderAdminRequests();
+            showToast(`${token} की स्थिति "${newStatus}" अपडेट कर दी गई है।`, 'success');
+        }
+
+        function deleteRequest(token) {
+            if (!currentAdminSession || currentAdminSession.role !== 'master') {
+                showToast('केवल Master Admin ही आवेदन हटा सकते हैं।', 'error');
+                return;
+            }
+            let requests = loadRequests();
+            requests = requests.filter(r => r.token !== token);
+            saveRequests(requests);
+            renderSampleTokenChips();
+            renderAdminRequests();
+            showToast(`आवेदन ${token} हटा दिया गया।`, 'info');
+        }
+
+        // Document Preview Modal
+        function openPreviewModal(token, fileIndex) {
+            const requests = loadRequests();
+            const req = requests.find(r => r.token === token);
+            if (!req || !req.files[fileIndex]) return;
+
+            const file = req.files[fileIndex];
+            document.getElementById('modal-file-name').textContent = file.name;
+            document.getElementById('modal-file-meta').textContent = `${req.name} (${req.token}) • ${formatBytes(file.size)}`;
+
+            const dlBtn = document.getElementById('modal-download-btn');
+            dlBtn.href = file.dataUrl;
+            dlBtn.download = file.name;
+
+            const body = document.getElementById('modal-preview-body');
+            if (file.type === 'application/pdf') {
+                body.innerHTML = `<iframe src="${file.dataUrl}" class="w-full h-[65vh] rounded-lg border border-slate-300 bg-white"></iframe>`;
+            } else {
+                body.innerHTML = `<img id="preview-img-element" src="${file.dataUrl}" alt="${escapeHtml(file.name)}" class="max-h-[68vh] max-w-full rounded-lg shadow object-contain bg-white">`;
+            }
+
+            document.getElementById('doc-preview-modal').classList.remove('hidden');
+        }
+
+        function closePreviewModal() {
+            document.getElementById('doc-preview-modal').classList.add('hidden');
+            document.getElementById('modal-preview-body').innerHTML = '';
+        }
+
+        function printPreviewDocument() {
+            const img = document.getElementById('preview-img-element');
+            const win = window.open('', '_blank');
+            if (!win) {
+                showToast('प्रिंट विंडो ब्लॉक हो गई है। कृपया पॉप-अप अनुमति दें।', 'error');
+                return;
+            }
+            if (img) {
+                win.document.write(`<html><body style="margin:0;display:flex;justify-content:center;align-items:center;"><img src="${img.src}" style="max-width:100%;height:auto;" onload="window.print();window.close();"></body></html>`);
+                win.document.close();
+            } else {
+                win.close();
+                window.print();
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Initial Render on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            applyCafeSettingsToUI();
+            populateServiceDropdown();
+            renderDocsGuide();
+            renderSampleTokenChips();
+        });
+    </script>
+</body>
+</html>
