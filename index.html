@@ -47,9 +47,9 @@
                 <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
                   ऑनलाइन अर्जेंट सर्विस
                 </h1>
-                <span id="cloudStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">
-                  <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-                  Connecting...
+                <span id="cloudStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  Portal Ready
                 </span>
               </div>
               <p class="text-xs text-blue-200 font-medium">
@@ -250,7 +250,7 @@
 
             <!-- 9 Separate Individual Upload Cards + Dynamic Extra Cards -->
             <div id="documentSlotsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              <!-- Populated by JS -->
+              <!-- Populated immediately by JS -->
             </div>
           </div>
 
@@ -507,26 +507,23 @@
     © 2026 <strong>ऑनलाइन अर्जेंट सर्विस (Online Urgent Service)</strong> • Digital Seva &amp; Cyber Cafe • All Over India
   </footer>
 
-  <!-- Firebase Cloud Sync + Offline LocalStorage Fallback & Application Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- Immediate UI Initialization Script (Works Offline & In All Previews) -->
+  <script>
+    window.LOCAL_STORAGE_KEY = 'oas_applications_v1';
+    window.allApplications = [];
+    window.currentFilter = 'ALL';
+    window.isAdminUnlocked = false;
+    window.storedAdminPin = '1234';
+    window.lastSubmittedReceipt = null;
+    window.cloudSaveApplication = null;
+    window.cloudUpdateApplication = null;
+    window.cloudDeleteApplication = null;
+    window.cloudSavePin = null;
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'online-urgent-service-portal';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-    const LOCAL_STORAGE_KEY = 'oas_applications_v1';
+    try {
+      window.storedAdminPin = localStorage.getItem('oas_admin_pin') || '1234';
+    } catch (e) {}
 
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let allApplications = [];
-    let currentFilter = 'ALL';
-    let isAdminUnlocked = false;
-    let storedAdminPin = localStorage.getItem('oas_admin_pin') || '1234';
-    let lastSubmittedReceipt = null;
-
-    // 9 Separate Individual Document Upload Slots
     const DEFAULT_SLOTS = [
       { id: 'aadhaar_front', label: '1. आधार कार्ड - आगे (Aadhaar Front)', sub: 'आधार का आगे का हिस्सा या पूरा PDF', required: false },
       { id: 'aadhaar_back', label: '2. आधार कार्ड - पीछे (Aadhaar Back)', sub: 'आधार कार्ड के पीछे का हिस्सा', required: false },
@@ -553,7 +550,7 @@
 
     function loadLocalApplications() {
       try {
-        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        const raw = localStorage.getItem(window.LOCAL_STORAGE_KEY);
         return raw ? JSON.parse(raw) : [];
       } catch (e) {
         return [];
@@ -562,14 +559,17 @@
 
     function saveLocalApplications(list) {
       try {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+        localStorage.setItem(window.LOCAL_STORAGE_KEY, JSON.stringify(list));
       } catch (e) {
-        console.warn('LocalStorage quota warning:', e);
+        console.warn('LocalStorage warning:', e);
       }
     }
 
+    window.allApplications = loadLocalApplications();
+
     window.showToast = function(message, isError = false) {
       const container = document.getElementById('toastContainer');
+      if (!container) return;
       const bg = isError ? 'bg-red-700 border-red-500' : 'bg-slate-900 border-slate-700';
       const el = document.createElement('div');
       el.className = `${bg} text-white border px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-center mb-2 transition-all`;
@@ -581,7 +581,6 @@
       }, 4000);
     };
 
-    // Navigation Tab Switcher
     window.switchTab = function(tabName) {
       const sections = ['apply', 'track', 'referral', 'admin'];
       sections.forEach(name => {
@@ -600,7 +599,6 @@
       });
     };
 
-    // ==================== REFERRAL LINK & TRACKING LOGIC ====================
     function applyReferralFromUrl() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -648,7 +646,7 @@
         showToast('कृपया अपना मोबाइल नंबर या रेफरल कोड डालें।', true);
         return;
       }
-      const list = allApplications.filter(a =>
+      const list = window.allApplications.filter(a =>
         (a.refCode && a.refCode.toLowerCase().includes(q)) ||
         (a.refName && a.refName.toLowerCase().includes(q))
       );
@@ -672,7 +670,6 @@
       `;
     };
 
-    // Initialize Upload Slots
     function initUploadSlots() {
       uploadSlots = DEFAULT_SLOTS.map(s => ({
         ...s,
@@ -683,7 +680,6 @@
       renderUploadSlots();
     }
 
-    // Highlight required docs when service changes
     window.onServiceSelected = function() {
       const val = (document.getElementById('custService').value || '').toLowerCase();
       const hint = document.getElementById('serviceDocHint');
@@ -803,7 +799,6 @@
       }).join('');
     }
 
-    // Compress image or encode PDF
     function compressOrEncodeFile(file) {
       return new Promise((resolve, reject) => {
         if (file.type.startsWith('image/')) {
@@ -887,7 +882,6 @@
       }
     };
 
-    // Submit Customer Application (Cloud Firestore + LocalStorage Fallback for GitHub Pages)
     document.getElementById('customerApplicationForm').addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -958,16 +952,15 @@
           receivingFileJson: ''
         };
 
-        if (db && currentUser) {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applications', tokenId);
-          await setDoc(docRef, record);
+        if (typeof window.cloudSaveApplication === 'function') {
+          await window.cloudSaveApplication(record);
         } else {
-          allApplications = [record, ...allApplications];
-          saveLocalApplications(allApplications);
-          if (isAdminUnlocked) renderAdminApplications();
+          window.allApplications = [record, ...window.allApplications];
+          saveLocalApplications(window.allApplications);
+          if (window.isAdminUnlocked) renderAdminApplications();
         }
 
-        lastSubmittedReceipt = record;
+        window.lastSubmittedReceipt = record;
         document.getElementById('receiptTokenId').textContent = tokenId;
         document.getElementById('receiptCustName').textContent = customerName;
         document.getElementById('receiptCustPhone').textContent = phone;
@@ -1000,15 +993,15 @@
     };
 
     window.shareReceiptOnWhatsApp = function() {
-      if (!lastSubmittedReceipt) return;
-      const refLine = (lastSubmittedReceipt.refName || lastSubmittedReceipt.refCode)
-        ? `%0Aरेफरल एजेंट: ${lastSubmittedReceipt.refName} (${lastSubmittedReceipt.refCode})`
+      if (!window.lastSubmittedReceipt) return;
+      const r = window.lastSubmittedReceipt;
+      const refLine = (r.refName || r.refCode)
+        ? `%0Aरेफरल एजेंट: ${r.refName} (${r.refCode})`
         : '';
-      const msg = `*ऑनलाइन अर्जेंट सर्विस (Online Urgent Service)*%0Aटोकन ID: *${lastSubmittedReceipt.tokenId}*%0Aनाम: ${lastSubmittedReceipt.customerName}%0Aमोबाइल: ${lastSubmittedReceipt.phone}%0Aसेवा: ${lastSubmittedReceipt.service}${refLine}%0Aकुल दस्तावेज़: ${lastSubmittedReceipt.filesCount}`;
+      const msg = `*ऑनलाइन अर्जेंट सर्विस (Online Urgent Service)*%0Aटोकन ID: *${r.tokenId}*%0Aनाम: ${r.customerName}%0Aमोबाइल: ${r.phone}%0Aसेवा: ${r.service}${refLine}%0Aकुल दस्तावेज़: ${r.filesCount}`;
       window.open(`https://wa.me/918873002881?text=${msg}`, '_blank');
     };
 
-    // ==================== TRACK STATUS LOGIC ====================
     window.searchCustomerApplications = function() {
       const q = (document.getElementById('trackSearchInput').value || '').trim().toLowerCase();
       const container = document.getElementById('trackResultsContainer');
@@ -1018,7 +1011,7 @@
         return;
       }
 
-      const matches = allApplications.filter(a =>
+      const matches = window.allApplications.filter(a =>
         (a.phone && a.phone.toLowerCase().includes(q)) ||
         (a.tokenId && a.tokenId.toLowerCase().includes(q))
       );
@@ -1071,12 +1064,11 @@
       }).join('');
     };
 
-    // ==================== OPERATOR (ADMIN) LOGIC ====================
     window.unlockAdminPanel = function(e) {
       e.preventDefault();
       const entered = document.getElementById('adminPinInput').value.trim();
-      if (entered === storedAdminPin || entered === '1234') {
-        isAdminUnlocked = true;
+      if (entered === window.storedAdminPin || entered === '1234') {
+        window.isAdminUnlocked = true;
         document.getElementById('adminLockBox').classList.add('hidden');
         document.getElementById('adminDashboardContent').classList.remove('hidden');
         document.getElementById('adminPinInput').value = '';
@@ -1088,7 +1080,7 @@
     };
 
     window.lockAdminPanel = function() {
-      isAdminUnlocked = false;
+      window.isAdminUnlocked = false;
       document.getElementById('adminDashboardContent').classList.add('hidden');
       document.getElementById('adminLockBox').classList.remove('hidden');
     };
@@ -1109,11 +1101,10 @@
       }
       try {
         localStorage.setItem('oas_admin_pin', np);
-        if (db && currentUser) {
-          const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'adminConfig');
-          await setDoc(cfgRef, { pin: np }, { merge: true });
+        if (typeof window.cloudSavePin === 'function') {
+          await window.cloudSavePin(np);
         }
-        storedAdminPin = np;
+        window.storedAdminPin = np;
         closeChangePinModal();
         showToast('नया एडमिन PIN सेव हो गया!');
       } catch (err) {
@@ -1122,7 +1113,7 @@
     };
 
     window.setAdminFilter = function(status) {
-      currentFilter = status;
+      window.currentFilter = status;
       ['ALL', 'Pending', 'Processing', 'Completed'].forEach(st => {
         const btn = document.getElementById(`filter${st}`);
         if (st === status) {
@@ -1135,10 +1126,11 @@
     };
 
     window.renderAdminApplications = function() {
-      const total = allApplications.length;
-      const pending = allApplications.filter(a => a.status === 'Pending').length;
-      const processing = allApplications.filter(a => a.status === 'Processing').length;
-      const completed = allApplications.filter(a => a.status === 'Completed').length;
+      const apps = window.allApplications || [];
+      const total = apps.length;
+      const pending = apps.filter(a => a.status === 'Pending').length;
+      const processing = apps.filter(a => a.status === 'Processing').length;
+      const completed = apps.filter(a => a.status === 'Completed').length;
 
       document.getElementById('statTotal').textContent = total;
       document.getElementById('statPending').textContent = pending;
@@ -1148,8 +1140,8 @@
       const listEl = document.getElementById('adminApplicationsList');
       const searchQ = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
 
-      const filtered = allApplications.filter(app => {
-        const matchesStatus = currentFilter === 'ALL' || app.status === currentFilter;
+      const filtered = apps.filter(app => {
+        const matchesStatus = window.currentFilter === 'ALL' || app.status === window.currentFilter;
         const matchesQuery = !searchQ ||
           (app.customerName && app.customerName.toLowerCase().includes(searchQ)) ||
           (app.phone && app.phone.includes(searchQ)) ||
@@ -1228,12 +1220,11 @@
 
     window.updateApplicationStatus = async function(docId, newStatus) {
       try {
-        if (db && currentUser) {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applications', docId);
-          await updateDoc(docRef, { status: newStatus });
+        if (typeof window.cloudUpdateApplication === 'function') {
+          await window.cloudUpdateApplication(docId, { status: newStatus });
         } else {
-          allApplications = allApplications.map(a => a.id === docId ? { ...a, status: newStatus } : a);
-          saveLocalApplications(allApplications);
+          window.allApplications = window.allApplications.map(a => a.id === docId ? { ...a, status: newStatus } : a);
+          saveLocalApplications(window.allApplications);
           renderAdminApplications();
         }
         showToast(`स्टेटस अपडेट हो गया: ${newStatus}`);
@@ -1242,9 +1233,8 @@
       }
     };
 
-    // Open Modal with Separate Labeled Documents & Receipt Upload
     window.openDocumentModal = function(docId) {
-      const app = allApplications.find(a => a.id === docId);
+      const app = window.allApplications.find(a => a.id === docId);
       if (!app) return;
 
       document.getElementById('modalTitle').textContent = `${app.customerName} (${app.tokenId})`;
@@ -1350,7 +1340,7 @@
     };
 
     window.downloadAllDocs = function(docId) {
-      const app = allApplications.find(a => a.id === docId);
+      const app = window.allApplications.find(a => a.id === docId);
       if (!app) return;
       let filesList = [];
       try {
@@ -1381,12 +1371,11 @@
           updates.receivingFileJson = JSON.stringify(encoded);
           updates.status = 'Completed';
         }
-        if (db && currentUser) {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applications', docId);
-          await updateDoc(docRef, updates);
+        if (typeof window.cloudUpdateApplication === 'function') {
+          await window.cloudUpdateApplication(docId, updates);
         } else {
-          allApplications = allApplications.map(a => a.id === docId ? { ...a, ...updates } : a);
-          saveLocalApplications(allApplications);
+          window.allApplications = window.allApplications.map(a => a.id === docId ? { ...a, ...updates } : a);
+          saveLocalApplications(window.allApplications);
           renderAdminApplications();
         }
         showToast('ग्राहक के लिए रिसीविंग और संदेश सेव हो गया!');
@@ -1398,12 +1387,11 @@
 
     window.deleteApplicationRecord = async function(docId) {
       try {
-        if (db && currentUser) {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applications', docId);
-          await deleteDoc(docRef);
+        if (typeof window.cloudDeleteApplication === 'function') {
+          await window.cloudDeleteApplication(docId);
         } else {
-          allApplications = allApplications.filter(a => a.id !== docId);
-          saveLocalApplications(allApplications);
+          window.allApplications = window.allApplications.filter(a => a.id !== docId);
+          saveLocalApplications(window.allApplications);
           renderAdminApplications();
         }
         closeDocumentModal();
@@ -1413,21 +1401,25 @@
       }
     };
 
-    // ==================== CLOUD & LOCAL INITIALIZATION ====================
-    async function initCloudPortal() {
-      const badge = document.getElementById('cloudStatusBadge');
-      allApplications = loadLocalApplications();
+    // Run immediately on script parse
+    initUploadSlots();
+    applyReferralFromUrl();
+  </script>
 
-      if (!firebaseConfig) {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30';
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-blue-300"></span> Portal Active';
-        return;
-      }
+  <!-- Optional Cloud Sync Module (Enhances with Firebase when available) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'online-urgent-service-portal';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    if (firebaseConfig) {
       try {
         const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(auth, __initial_auth_token);
@@ -1437,43 +1429,53 @@
 
         onAuthStateChanged(auth, (user) => {
           if (!user) return;
-          currentUser = user;
-          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
-          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Cloud Live Sync';
+          const badge = document.getElementById('cloudStatusBadge');
+          if (badge) {
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Cloud Live Sync';
+          }
+
+          window.cloudSaveApplication = async (record) => {
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applications', record.tokenId);
+            await setDoc(docRef, record);
+          };
+
+          window.cloudUpdateApplication = async (docId, updates) => {
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applications', docId);
+            await updateDoc(docRef, updates);
+          };
+
+          window.cloudDeleteApplication = async (docId) => {
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'applications', docId);
+            await deleteDoc(docRef);
+          };
+
+          window.cloudSavePin = async (pin) => {
+            const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'adminConfig');
+            await setDoc(cfgRef, { pin }, { merge: true });
+          };
 
           const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'adminConfig');
           onSnapshot(cfgRef, (snap) => {
             if (snap.exists() && snap.data().pin) {
-              storedAdminPin = snap.data().pin;
+              window.storedAdminPin = snap.data().pin;
             }
           }, (err) => console.warn('Config listener:', err));
 
           const appsCol = collection(db, 'artifacts', appId, 'public', 'data', 'applications');
           onSnapshot(appsCol, (snapshot) => {
             const list = [];
-            snapshot.forEach(d => {
-              list.push({ id: d.id, ...d.data() });
-            });
+            snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
             list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-            allApplications = list;
-            if (isAdminUnlocked) {
-              renderAdminApplications();
+            window.allApplications = list;
+            if (window.isAdminUnlocked && typeof window.renderAdminApplications === 'function') {
+              window.renderAdminApplications();
             }
-          }, (err) => {
-            console.error('Firestore snapshot error:', err);
-          });
+          }, (err) => console.error('Snapshot error:', err));
         });
       } catch (err) {
-        console.error('Firebase init failed:', err);
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-blue-300"></span> Portal Active';
+        console.warn('Running in standalone mode:', err);
       }
     }
-
-    window.addEventListener('load', () => {
-      initUploadSlots();
-      applyReferralFromUrl();
-      initCloudPortal();
-    });
   </script>
 </body>
 </html>
